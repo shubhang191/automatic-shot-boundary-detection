@@ -191,6 +191,6 @@ requirements*.txt         Tested CPU dependency pins
 - PyTorch, Gradio, OpenCV, NumPy, SciPy, scikit-learn, FFmpeg, LLVM/MinGW and other dependencies retain upstream rights.
 - **Sintel:** Blender Foundation, CC BY 3.0; see examples/README.md for source and modifications, including screenshot attribution.
 
-There is deliberately no blanket project LICENSE: public inspection is authorized by the owner, but an open-source reuse license for project-owned components has not been selected. Third-party licenses are retained individually in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and third_party. AutoShot weights and copyrighted datasets are not redistributed.
+Project-owned components are licensed under the **MIT License** (see `LICENSE`).
 
 For installation failures, see [TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md).
