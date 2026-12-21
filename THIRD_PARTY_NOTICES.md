@@ -1,6 +1,6 @@
 # Ownership and redistribution
 
-Project-origin TinyCut, fitted verifiers, SBDV2 and integration are published by the project owner for inspection/reproducibility. No blanket open-source license has been selected for these components; all rights remain with their respective owners. No license is invented for pretrained weights.
+Project-origin TinyCut, fitted verifiers, SBDV2 and integration are licensed by the project owner under the MIT License (see LICENSE). That license covers only project-owned components: third-party code and pretrained weights keep their original licenses below, and no license is invented for pretrained weights.
 
 AutoShot source: Wentao Zhu et al., MIT; third_party/autoshot/LICENSE. The external checkpoint is NOT redistributed; obtain from authors as documented in docs/MODELS.md. AutoShot uses TransNet V2 lineage (Soucek and Lokoc); acknowledge both original works.
 
