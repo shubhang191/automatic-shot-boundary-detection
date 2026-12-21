@@ -1,0 +1,94 @@
+{
+ "note": "SHA-256 of every input and artifact used by Round 2; files outside the repository are identified by role, not by path",
+ "shot200_inputs": {
+  "drive/autoshot_results_optimized.json": "96273e34f8831d50a28a4e5d4def7bd5c00862765f0f21b92c2d190825d7dc4a",
+  "drive/omni_preview_results.json": "69c40524cc81701d48819f9f911b5a969a7feac1e7cbca3cab06e5fd79dfe79a",
+  "drive/omni_v15_results.json": "fa95542ab95ded31d114fc5b1d2fe938363295e14dee4c3f2bbaea6ca1643ac9",
+  "drive/gt_scenes_dict_baseline_v2.pickle": "f26b4aec63d5df78b56619592342a024ba901f446fb46b4cc99cb700b8cf707a",
+  "drive/autoshot_probs_SHOT.npz": "98a9f4893bff2d686cb27e78052ceeda323370dbd8f59dbf2c3f815bfb28931f"
+ },
+ "frame_caches": {
+  "files": 191,
+  "digest_over_name_and_sha256": "3b5dee09a3c1640f7b7b6905e7624c2c2d6045dec1dfad9a2f32b336a7b90617"
+ },
+ "persist_v1_2_0_weights": {
+  "config.json": "09c01cc293a2c0e9a6dda3e471b7bc532e3cef2283e9c23a657038a83497ff41",
+  "model.safetensors": "cf4eb5c9ffe3f7e15d7fa6e88272fd65ab6f7d6edeb655549ce2140cd48bf170",
+  "seed1/config.json": "21b74db566dc567b498644a9620a49aa81b2f2f1dee28083455869aed17cb144",
+  "seed1/model.safetensors": "a8e94ad611d9a47c1a17c0f19472086c8027ac6afbfca7e1ea12c2c730e1aa58",
+  "seed21/config.json": "b5c9a5ac9a77451a8c91d0183831bb50adc0101ce84dbd476e22e20696cce81e",
+  "seed21/model.safetensors": "789343326079f98cba2474425dc6c727acf3174c79d7b8789e08efc659e75704"
+ },
+ "transvlm_autoshot_test_labels": {
+  "ground_truth.json": "383050e40df39180692dcc55c8c75722cdd3d0c93b868a1e4defc2040c1a0322",
+  "videos.json": "89bf0c0daafba9a644598fa2b674ea78eb5f9dcf85e339e4b08b40dab82de15d",
+  "windows.json": "7bd662645287b1f364e45b86af90d8e433bc4ff48c3c30f68df5177953de8e4b"
+ },
+ "sbdv2_library_built_here": {
+  "sha256": "badf33e2886e8b433982cda093a4fe557ca631d869800bf48ae7d526f5e9a721",
+  "note": "built on Linux from third_party/sbdv2 in a scratch copy"
+ },
+ "round1_frozen_artifacts_unchanged": {
+  "MANIFEST.json": "23783bd3d4e0bc30b068aef06b9f0d99514ab95728d79e97305961a0f89a6b0a",
+  "b3_rescue_verifier.joblib": "d347333f1bbc24deee62910ae0430c440951ca63ee114c2ee475e373a9daa9a3"
+ },
+ "frozen_b3_sha256_checked": "d347333f1bbc24deee62910ae0430c440951ca63ee114c2ee475e373a9daa9a3",
+ "shipped_generic_sbdv2_model": "2d939badcbd1f8b1d85659b4187a746ce73211a4018b8721ee28689b7f2ce89d",
+ "persist_outputs": {
+  "r01_persist_crop_seed11": {
+   "videos": 191,
+   "digest_over_name_and_sha256": "5c4a4cafa11ec78cddb96e322e06f708177615b581b49f88fab409b5e1b9faa5"
+  },
+  "r01_persist_full_seed11": {
+   "videos": 191,
+   "digest_over_name_and_sha256": "2f226f66776a65974f96b055b2fd7ff10bb2dc400da14ce3158a110b328b3664"
+  }
+ },
+ "round2_tables_joblib": "d6bed069c3046b7da896f03dec4afdf6a77bc8711652bffcc6ae373604ff4502",
+ "round2_code": {
+  "experiments/r01_persist_inference.py": "a245308f0b1a06366af98b937bb7a02c62e52889a53eb4fb90774383c9ab7571",
+  "experiments/r02_persist_detector.py": "e72c9c0c83c04f5269cd6a544a558d5e821fddeb1a1b06efc6f479439e18a3a4",
+  "experiments/r03_verifier_arms.py": "2e5f1e08c7af0fdd1ba6acccd465caf6cc73ddb14e8137ba83d9f37152d8c927",
+  "experiments/r04_segments_intervals.py": "ea522526715bea28e74b7407c9c1bd479d4d8248b10a54c134d4aa5f896fc0fd",
+  "experiments/r05_runtime.py": "d0c90287980c92dd0283c3aa5b47ff5735f7ac3393d75201a40317f498588fa6",
+  "experiments/r06_hash_manifest.py": "84d17b995d769d59dfa09b076c4eac88b2c4a993433258d391298ad1b5fa2b0b",
+  "experiments/r07_posthoc.py": "7df5648185e546a3ffae7649b8134025647823e9f0dcb7de0e7003c5c77e5e55",
+  "r2lab/__init__.py": "640dcf9dbd87f3c796db1a6a76e8d1a4e72483c46bcbcd37cc63d7afea86baa6",
+  "r2lab/candidates.py": "8e323791f37bfd6fa34b5e1aaa4657daddd0b8808b22f9afd327179f9b44b6c2",
+  "r2lab/common.py": "96f07fa2d07d431b7547e50deb13347323b6edb2fab568d416ca45021f5e4369",
+  "r2lab/flow.py": "af2b53879f6a2dc6530bff63bf59152eb7f8e316b77761c2993e0639f42e04c4",
+  "r2lab/gradual.py": "a0faa228f729ed95cb2e0cb169af67b3c5745939d0caed4f961e41af245306c5",
+  "r2lab/oofrun.py": "8e970027b14eab54f1c426631415052081fe5e785899f043e394d7b81f4febf7",
+  "r2lab/paths.py": "0b0dbcf35972acae8bc4c1df4d509beec387cc63ec5c42763f7432e67c9b1744",
+  "r2lab/persist_scores.py": "585dc643afe546d845e8ef9fef180dde74f85650adc3fbdd37be847561658f90",
+  "r2lab/segments.py": "30a583522c351a5375c9075fc0d1c946254c027e2dfade6f70de7383ba589d2f",
+  "r2lab/stats2.py": "40bd38d30efdd02d01c2225cea2de0f0dca3647715440b3f9ae709906bd6024d",
+  "r2lab/tables.py": "87ba2b2cc0a5211929c400d07751cd819353586b7219f1fd18f68f67121bf33c",
+  "tests/conftest.py": "6340f26ccd9f8015a693f052f694430d5709781214866a32c188f33172d954b2",
+  "tests/test_candidates_and_persist.py": "917127c0b7745f31ac4078b74999a598c03c144f5e722998cb9c831e83727c61",
+  "tests/test_experiment_helpers.py": "580969b38505fd636d1fc0ecad7e18f0a888f8615572822e6ed6264105d886ac",
+  "tests/test_flow_and_gradual.py": "7b0f38bca764ffcb93e0b249015302b12c4013302e6c4aa3e69dab3ff9ad28ba",
+  "tests/test_segments_and_stats.py": "bff448048a65045d64e742b1735c421722af8ed1679755baeec787eb1af6b53e"
+ },
+ "round2_results": {
+  "r01_persist_crop_seed11.json": "d79a10bbd819b0c84926746e28fbe06cf1a4cca6176a17d2345c564cc00f34f1",
+  "r01_persist_full_seed11.json": "f2772e9940f4eef00e7c531dd20cf68c8a7995dac44e85c4ca4c9465e037ba3f",
+  "r02_persist_detector.json": "d1b67c50e317569244823c8198dfbe249e1297619c6c5bbbcc602edaaed2b13c",
+  "r03_verifier_arms.json": "bebbeaa348f429ad4186fc35d2d77a5f280d8b68ae620470a7acab37de98fe10",
+  "r04_segments_intervals.json": "6a62203ade7fb1297532c84259702072c5559c10fe87b1bb3b3c6989270f0d80",
+  "r05_runtime.json": "d715b140810e0ed5aa5e0de8c9d3ee5a7ce821ece57b2dc22e57452ef6400403",
+  "r07_posthoc.json": "ce19ac6c782c5ef9ad9ad035410afadc7f100ec4d4ddab6afd6d4477cbee1e13"
+ },
+ "software": {
+  "python": "3.13.18",
+  "numpy": "2.1.3",
+  "scipy": "1.16.2",
+  "sklearn": "1.6.1",
+  "torch": "2.16.0+cu132",
+  "cv2": "4.12.0",
+  "pandas": "3.1.0",
+  "joblib": "1.4.2",
+  "persist_sbd": "1.2.0",
+  "transvlm_eval": "1.0.0 (TransVLM commit 21cf65a, evaluation/)"
+ }
+}
