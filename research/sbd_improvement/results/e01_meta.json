@@ -1,0 +1,15 @@
+{
+ "videos": 191,
+ "events": 2230,
+ "candidates": 6374,
+ "positive_rate": 0.8147160338876687,
+ "repo_cv_split_exact_duplicates_across_folds": true,
+ "repo_cv_fold_taus": [
+  0.3,
+  0.35,
+  0.39999999999999997,
+  0.39999999999999997,
+  0.25
+ ],
+ "note": "frames available for 191/200 videos (9 caches exceed the Drive connector's 10 MB limit)"
+}

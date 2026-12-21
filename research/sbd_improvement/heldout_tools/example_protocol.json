@@ -1,0 +1,15 @@
+{
+  "_comment": "EXAMPLE ONLY. The real protocol is written and committed before inference (plan step 3); its hash goes into the seal.",
+  "modes": ["AutoShot_Raw", "AutoShot_Python", "AutoShot_CPP", "Omni_v15_Raw", "Omni_v15_Python", "Omni_v15_CPP",
+            "Omni_Preview_Raw", "Omni_Preview_Python", "Omni_Preview_CPP", "TinyCut_Clean_Raw", "TinyCut_Clean_CPP"],
+  "primary": {"endpoint": "micro F1 of AutoShot_Python", "comparison": ["AutoShot_Python", "AutoShot_Raw"]},
+  "comparisons": [
+    {"a": "AutoShot_Python", "b": "AutoShot_Raw", "role": "primary"},
+    {"a": "Omni_v15_Python", "b": "Omni_v15_Raw", "role": "secondary"},
+    {"a": "AutoShot_CPP", "b": "AutoShot_Raw", "role": "secondary"},
+    {"a": "TinyCut_Clean_CPP", "b": "TinyCut_Clean_Raw", "role": "secondary"}
+  ],
+  "bootstrap": {"resamples": 5000, "seed": 20261221},
+  "tolerance_frames": 2,
+  "source_groups": []
+}

@@ -1,0 +1,29 @@
+{
+ "parity": {
+  "AutoShot_Python": {
+   "videos": 191,
+   "mismatches": 0,
+   "first": []
+  },
+  "Omni_v15_Python": {
+   "videos": 191,
+   "mismatches": 0,
+   "first": []
+  },
+  "Omni_Preview_Python": {
+   "videos": 191,
+   "mismatches": 0,
+   "first": []
+  }
+ },
+ "videos": 191,
+ "label_rule": "sbdv_train._label (repository rule)",
+ "timing_ms_per_1000_frames": {
+  "autoshot_features_s": 59.132935106563984,
+  "autoshot_verify3_s": 59.706290507565576,
+  "omni_v15_features_s": 67.5732049537195,
+  "omni_v15_verify_s": 76.3044997488392,
+  "omni_preview_features_s": 68.46188730356957,
+  "omni_preview_verify_s": 77.1484268065131
+ }
+}

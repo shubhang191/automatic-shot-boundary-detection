@@ -1,0 +1,32 @@
+{
+ "created_utc": "2026-12-21T10:16:18+00:00",
+ "git_parent_commit": "bb0c93fedf55d59d1b97eb8fe25b507b7dedb252",
+ "status": "EXPLORATORY candidates frozen for a single held-out test; not used by the application",
+ "b3_rescue_verifier": {
+  "file": "b3_rescue_verifier.joblib",
+  "sha256": "d347333f1bbc24deee62910ae0430c440951ca63ee114c2ee475e373a9daa9a3",
+  "tau": 0.4,
+  "oof_f1_used_to_pick_tau": 0.8527443105756358,
+  "sbdv2_feature_source": "third_party/sbdv2/models/generic_local.sbdm (features only; its trees are not used)",
+  "needs": "AutoShot probabilities, 48x27 frames, unmodified SBDV2 library"
+ },
+ "autoshot_hysteresis_decoder": {
+  "lo": 0.05,
+  "hi": 0.3,
+  "source": "E05: chosen identically in all 50 training folds"
+ },
+ "tinycut_decoder_variant": {
+  "mode": "runs",
+  "thr": 0.9,
+  "close": 3,
+  "max_hard": 2,
+  "source": "E06: chosen in 49 of 50 training folds"
+ },
+ "code_sha256": {
+  "sbdlab/rescue_verifier.py": "7db985a90bb1f852d5252d1361c428fdf69b93d0a062734d27063f6f64366155",
+  "sbdlab/legacy.py": "d968a582763494ec6153ad66395457bbdfd3e13d2b4882552584f6381f6dfc14",
+  "sbdlab/scoring.py": "5f9266249834253c3013f37a3bdbbee92e684018aeed38d41c8892c4234c08ce",
+  "experiments/e11_freeze_rescue_verifier.py": "99f57fe1852e7d2555191444bd08e50eb737e5a466768474b6af049b3874fd6f"
+ },
+ "frozen_production_assets_untouched": true
+}
