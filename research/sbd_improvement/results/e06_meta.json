@@ -1,0 +1,34 @@
+{
+ "videos": 191,
+ "parity": {
+  "raw_mismatches": 0,
+  "cpp_mismatches": 0
+ },
+ "raw": {
+  "TP": 1846,
+  "FP": 375,
+  "FN": 384,
+  "F1": 0.8294765221298585
+ },
+ "frozen_decoder": {
+  "close": 2,
+  "max_hard": 2,
+  "mode": "runs",
+  "thr": 0.9
+ },
+ "in_sample_best_decoder": {
+  "mode": "runs",
+  "thr": 0.9,
+  "close": 3,
+  "max_hard": 2
+ },
+ "in_sample_best_F1": 0.8365122615803815,
+ "decoders_chosen_on_training_folds": {
+  "{\"close\": 3, \"max_hard\": 2, \"mode\": \"runs\", \"thr\": 0.9}": 49,
+  "{\"close\": 3, \"max_hard\": 2, \"mode\": \"runs\", \"thr\": 0.85}": 1
+ },
+ "features_ms_per_1000_frames": 364.48348915253933,
+ "network_ms_per_1000_frames": 8.880615578715911,
+ "torch": "2.16.0+cu132",
+ "fixture_note": "tests/fixtures/tinycut_reference.npz probabilities reproduced to 2.0e-08 with this torch"
+}

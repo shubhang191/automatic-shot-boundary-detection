@@ -1,0 +1,13 @@
+{
+ "autoshot_misses": 383,
+ "misses_gradual": 157,
+ "misses_covered_by::AutoShot official (p>0.296)": 0,
+ "misses_covered_by::AutoShot runs p>0.10 (idea12 candidates)": 119,
+ "misses_covered_by::OmniShotCut v1.5 boundaries": 131,
+ "misses_covered_by::OmniShotCut v1.5 + rescue peaks": 221,
+ "misses_covered_by::OmniShotCut Preview boundaries": 146,
+ "misses_covered_by::OmniShotCut Preview + rescue peaks": 222,
+ "misses_covered_by::Classic frame-difference (sbdv_train.classic_cuts)": 59,
+ "misses_covered_by::d1 rescue peaks not near AutoShot candidates": 88,
+ "misses_covered_by::d1 rescue peaks, no cap, ratio>=3, min 0.03": 124
+}
