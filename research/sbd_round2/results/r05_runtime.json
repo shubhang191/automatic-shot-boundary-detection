@@ -1,0 +1,107 @@
+{
+ "machine": {
+  "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "cpus": 4,
+  "cpu_model": "Intel(R) Xeon(R) Processor @ 2.30GHz"
+ },
+ "subset_videos": 12,
+ "small_subset_videos": 4,
+ "components": {
+  "persist_crop_4threads": {
+   "videos": 12,
+   "frames": 10232,
+   "threads": 4,
+   "load_s": 0.160215,
+   "parameters": 13195594,
+   "seconds": 153.094629,
+   "ms_per_1000_frames": 14962.336685,
+   "fps": 66.834481,
+   "peak_rss_mb": 1011.925781,
+   "rss_before_component_mb": 648.125
+  },
+  "persist_crop_1thread": {
+   "videos": 4,
+   "frames": 3032,
+   "threads": 1,
+   "load_s": 0.134016,
+   "parameters": 13195594,
+   "seconds": 139.56006,
+   "ms_per_1000_frames": 46029.043476,
+   "fps": 21.725413,
+   "peak_rss_mb": 978.582031,
+   "rss_before_component_mb": 630.527344
+  },
+  "persist_ensemble_4threads": {
+   "videos": 4,
+   "frames": 3032,
+   "threads": 4,
+   "load_s": 0.496228,
+   "parameters": 39586782,
+   "seconds": 136.139307,
+   "ms_per_1000_frames": 44900.82698,
+   "fps": 22.271305,
+   "peak_rss_mb": 1071.574219,
+   "rss_before_component_mb": 630.757812
+  },
+  "flow": {
+   "videos": 12,
+   "frames": 10232,
+   "threads": 1,
+   "signal_seconds": 3.114702,
+   "ms_per_1000_frames": 304.40796,
+   "candidates": 189,
+   "feature_seconds": 0.16018,
+   "ms_per_1000_candidates": 847.511206,
+   "peak_rss_mb": 687.605469,
+   "rss_before_component_mb": 657.316406
+  },
+  "gradual": {
+   "videos": 12,
+   "frames": 10232,
+   "threads": 1,
+   "signal_seconds": 0.150509,
+   "ms_per_1000_frames": 14.709665,
+   "candidate_search_ms_per_1000_frames": 24.526012,
+   "candidates": 189,
+   "feature_seconds": 0.191572,
+   "ms_per_1000_candidates": 1013.610862,
+   "note": "gradual features also need the flow signals (residual ratio); see the flow row",
+   "peak_rss_mb": 765.953125,
+   "rss_before_component_mb": 658.03125
+  },
+  "b3_features": {
+   "videos": 12,
+   "frames": 10232,
+   "threads": 1,
+   "rescue_signal_ms_per_1000_frames": 20.533583,
+   "candidates": 189,
+   "sbdv2_feature_seconds": 0.040536,
+   "sbdv2_ms_per_1000_candidates": 214.475011,
+   "sbdv2_ms_per_1000_frames": 3.961667,
+   "peak_rss_mb": 729.585938,
+   "rss_before_component_mb": 657.90625
+  },
+  "verifier_predict": {
+   "videos": 12,
+   "frames": 10232,
+   "threads": 4,
+   "predict": {
+    "B3 (46 features)": {
+     "candidates": 2979,
+     "ms_per_1000_candidates": 2.400474
+    },
+    "B3-all (79 features)": {
+     "candidates": 2979,
+     "ms_per_1000_candidates": 2.647798
+    }
+   },
+   "peak_rss_mb": 698.308594,
+   "rss_before_component_mb": 657.816406
+  }
+ },
+ "artifact_bytes": {
+  "persist model.safetensors (seed 11)": 52829488,
+  "frozen B3 verifier (joblib)": 215827
+ }
+}

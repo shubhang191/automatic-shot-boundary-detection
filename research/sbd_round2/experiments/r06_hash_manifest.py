@@ -49,6 +49,11 @@ def main():
             m["software"][mod] = __import__(mod).__version__
         except Exception as e:   # noqa: BLE001
             m["software"][mod] = f"unavailable: {e}"
+    try:   # TransVLM's evaluation/ package, pip-installed unchanged from github.com/heygen-com/TransVLM
+        from importlib.metadata import version
+        m["software"]["transvlm_eval"] = version("transvlm-eval") + " (TransVLM commit 21cf65a, evaluation/)"
+    except Exception as e:   # noqa: BLE001
+        m["software"]["transvlm_eval"] = f"unavailable: {e}"
     common.write_json("MANIFEST.json", m)
     print(json.dumps({k: (v if not isinstance(v, dict) or len(v) < 8 else f"{len(v)} entries") for k, v in m.items()}, indent=1))
 

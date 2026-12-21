@@ -2,7 +2,7 @@
 prediction. The SHOT200 point scorer stays the primary metric; everything here is reported separately from it.
 
 X4  For each method and for both label sets (SHOT ground truth; TransVLM's independent re-annotation of the same videos):
-    the official point scorer, TransVLM's own scorer (vendored transvlm_eval, 11 tolerances 0-0.5 s and their mean;
+    the official point scorer, TransVLM's scorer (transvlm_eval, unchanged, 11 tolerances 0-0.5 s and their mean;
     case-level F1, time-level F1, mean absolute boundary error), recall by kind and the localisation of matched gradual
     events (temporal IoU of [a+1, b], start/end errors, share with IoU >= 0.5, share predicted as a point). Label
     agreement: TransVLM's labels scored against SHOT's. The 13 videos whose frame counts differ between sources are

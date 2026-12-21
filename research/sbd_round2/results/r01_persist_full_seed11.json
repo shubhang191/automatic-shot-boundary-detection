@@ -1,0 +1,1571 @@
+{
+ "variant": "full",
+ "model": "seed 11 (persist_sbd default)",
+ "persist_sbd": "1.2.0",
+ "torch": "2.16.0+cu132",
+ "numpy": "2.1.3",
+ "opencv": "4.12.0",
+ "python": "3.13.18",
+ "cpu_threads": [
+  1
+ ],
+ "concurrent_shards": [
+  "0/3",
+  "1/3",
+  "2/3"
+ ],
+ "timing_note": "throughput of concurrent single-thread shards (contended); see r05 for the runtime measurement",
+ "batch_size": 2,
+ "edges": "full",
+ "windows": {
+  "clip_len": 64,
+  "stride": 16,
+  "keep": 16
+ },
+ "model_sha256": {
+  "config.json": "09c01cc293a2c0e9a6dda3e471b7bc532e3cef2283e9c23a657038a83497ff41",
+  "model.safetensors": "cf4eb5c9ffe3f7e15d7fa6e88272fd65ab6f7d6edeb655549ce2140cd48bf170"
+ },
+ "parameters": 13195594,
+ "videos": 191,
+ "frames": 167228,
+ "model_load_s": 0.17,
+ "peak_rss_mb_after_load": 649.8,
+ "peak_rss_mb": 649.8,
+ "timing_this_run": [
+  {
+   "video": "13335596295",
+   "frames": 1229,
+   "seconds": 62.499,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "19079860649",
+   "frames": 1531,
+   "seconds": 71.532,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "26922743731",
+   "frames": 1130,
+   "seconds": 55.549,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "27109494185",
+   "frames": 1185,
+   "seconds": 57.555,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "27438014338",
+   "frames": 1159,
+   "seconds": 57.05,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "29021603968",
+   "frames": 1082,
+   "seconds": 54.373,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "29047239060",
+   "frames": 1247,
+   "seconds": 63.611,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "30382060590",
+   "frames": 1251,
+   "seconds": 57.833,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "31602670982",
+   "frames": 1494,
+   "seconds": 72.809,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "33803189290",
+   "frames": 2606,
+   "seconds": 122.59,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "38667643656",
+   "frames": 630,
+   "seconds": 32.204,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "40355287299",
+   "frames": 459,
+   "seconds": 20.563,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "45049694598",
+   "frames": 945,
+   "seconds": 44.793,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "48702737472",
+   "frames": 859,
+   "seconds": 43.335,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "49056150592",
+   "frames": 639,
+   "seconds": 27.735,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "49810176625",
+   "frames": 1376,
+   "seconds": 67.038,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "49873920550",
+   "frames": 424,
+   "seconds": 18.757,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "49921964653",
+   "frames": 1921,
+   "seconds": 93.035,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "50226319770",
+   "frames": 1059,
+   "seconds": 49.059,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "50681534960",
+   "frames": 788,
+   "seconds": 39.272,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "50722456474",
+   "frames": 677,
+   "seconds": 31.669,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "51146516534",
+   "frames": 589,
+   "seconds": 28.218,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "51156423976",
+   "frames": 1040,
+   "seconds": 48.389,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "51174508193",
+   "frames": 542,
+   "seconds": 24.552,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "51365944152",
+   "frames": 695,
+   "seconds": 32.633,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "51557245308",
+   "frames": 463,
+   "seconds": 21.572,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "51619015176",
+   "frames": 976,
+   "seconds": 48.684,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "51801047674",
+   "frames": 649,
+   "seconds": 29.299,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "51821110945",
+   "frames": 561,
+   "seconds": 24.412,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "51822315486",
+   "frames": 1123,
+   "seconds": 51.361,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "51849706623",
+   "frames": 1356,
+   "seconds": 65.417,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "51850440470",
+   "frames": 524,
+   "seconds": 24.955,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "51856804342",
+   "frames": 600,
+   "seconds": 27.959,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "51864484769",
+   "frames": 750,
+   "seconds": 33.389,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "51879134193",
+   "frames": 661,
+   "seconds": 29.85,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "51883607241",
+   "frames": 683,
+   "seconds": 30.03,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "51898637293",
+   "frames": 516,
+   "seconds": 23.695,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "51909559955",
+   "frames": 357,
+   "seconds": 14.955,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "51918316554",
+   "frames": 714,
+   "seconds": 31.96,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "51923935135",
+   "frames": 411,
+   "seconds": 17.244,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "51968224744",
+   "frames": 594,
+   "seconds": 26.204,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "52018429962",
+   "frames": 560,
+   "seconds": 26.122,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "52019528845",
+   "frames": 245,
+   "seconds": 10.476,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "52020580256",
+   "frames": 489,
+   "seconds": 23.367,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "52079863242",
+   "frames": 818,
+   "seconds": 37.952,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "52223316995",
+   "frames": 782,
+   "seconds": 36.709,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "52231725528",
+   "frames": 438,
+   "seconds": 20.827,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "52267415630",
+   "frames": 850,
+   "seconds": 38.859,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "52300997756",
+   "frames": 796,
+   "seconds": 36.775,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "52402555008",
+   "frames": 443,
+   "seconds": 20.303,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "52428336453",
+   "frames": 845,
+   "seconds": 38.844,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "52463663295",
+   "frames": 1102,
+   "seconds": 49.983,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "52465455105",
+   "frames": 983,
+   "seconds": 46.781,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "52484229807",
+   "frames": 1307,
+   "seconds": 64.929,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "52527042670",
+   "frames": 479,
+   "seconds": 20.348,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "52541409045",
+   "frames": 1861,
+   "seconds": 84.735,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "52648682110",
+   "frames": 795,
+   "seconds": 34.687,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "52678323813",
+   "frames": 738,
+   "seconds": 33.748,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "52738625825",
+   "frames": 685,
+   "seconds": 31.147,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "52862789455",
+   "frames": 346,
+   "seconds": 14.883,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "52866623001",
+   "frames": 915,
+   "seconds": 41.436,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "52984250725",
+   "frames": 1139,
+   "seconds": 51.889,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "53094825299",
+   "frames": 758,
+   "seconds": 35.529,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "53159810406",
+   "frames": 934,
+   "seconds": 43.837,
+   "threads": 1,
+   "shard": "0/3"
+  },
+  {
+   "video": "17331353453",
+   "frames": 1089,
+   "seconds": 55.686,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "21267401290",
+   "frames": 1141,
+   "seconds": 53.9,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "25545843427",
+   "frames": 1163,
+   "seconds": 56.302,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "28541329142",
+   "frames": 1232,
+   "seconds": 57.76,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "28582983201",
+   "frames": 1225,
+   "seconds": 58.758,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "29513386332",
+   "frames": 1304,
+   "seconds": 62.418,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "30325167905",
+   "frames": 1412,
+   "seconds": 67.168,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "30699682698",
+   "frames": 2476,
+   "seconds": 125.02,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "32140458676",
+   "frames": 1771,
+   "seconds": 82.497,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "35144084768",
+   "frames": 1563,
+   "seconds": 77.122,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "42394122179",
+   "frames": 670,
+   "seconds": 31.933,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "46431791499",
+   "frames": 944,
+   "seconds": 44.099,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "46435147625",
+   "frames": 1024,
+   "seconds": 48.746,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "47957669295",
+   "frames": 704,
+   "seconds": 35.035,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "48122821346",
+   "frames": 717,
+   "seconds": 33.705,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "48168996848",
+   "frames": 925,
+   "seconds": 44.532,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "48555393513",
+   "frames": 1102,
+   "seconds": 52.903,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "49127679449",
+   "frames": 596,
+   "seconds": 26.824,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "49175269235",
+   "frames": 850,
+   "seconds": 42.198,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "49751514232",
+   "frames": 484,
+   "seconds": 22.187,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "49968590052",
+   "frames": 872,
+   "seconds": 41.819,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "50162190619",
+   "frames": 795,
+   "seconds": 35.305,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "50165129516",
+   "frames": 520,
+   "seconds": 25.959,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "50234611771",
+   "frames": 373,
+   "seconds": 15.6,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "50270306832",
+   "frames": 669,
+   "seconds": 28.656,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "50571672955",
+   "frames": 761,
+   "seconds": 34.933,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "50630424920",
+   "frames": 489,
+   "seconds": 21.232,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "50691559420",
+   "frames": 460,
+   "seconds": 20.19,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "50737710150",
+   "frames": 774,
+   "seconds": 34.275,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "50808944385",
+   "frames": 1105,
+   "seconds": 50.527,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "51017299441",
+   "frames": 796,
+   "seconds": 38.032,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "51035653483",
+   "frames": 1080,
+   "seconds": 53.498,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "51131501640",
+   "frames": 793,
+   "seconds": 39.789,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "51194977739",
+   "frames": 568,
+   "seconds": 27.673,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "51195576293",
+   "frames": 588,
+   "seconds": 27.144,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "51196454667",
+   "frames": 754,
+   "seconds": 36.016,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "51358309965",
+   "frames": 551,
+   "seconds": 26.047,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "51569443007",
+   "frames": 1147,
+   "seconds": 54.238,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "51640627175",
+   "frames": 877,
+   "seconds": 39.54,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "51666131105",
+   "frames": 1514,
+   "seconds": 72.512,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "51797484957",
+   "frames": 519,
+   "seconds": 25.29,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "51813343076",
+   "frames": 292,
+   "seconds": 12.694,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "51851851628",
+   "frames": 1320,
+   "seconds": 65.978,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "51853159475",
+   "frames": 721,
+   "seconds": 34.565,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "51854738831",
+   "frames": 545,
+   "seconds": 24.229,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "51863405337",
+   "frames": 431,
+   "seconds": 20.196,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "51865414031",
+   "frames": 412,
+   "seconds": 18.014,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "51936013776",
+   "frames": 606,
+   "seconds": 28.206,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "51970090159",
+   "frames": 680,
+   "seconds": 32.518,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "52039188217",
+   "frames": 324,
+   "seconds": 14.143,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "52088212431",
+   "frames": 694,
+   "seconds": 31.691,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "52211794196",
+   "frames": 1313,
+   "seconds": 62.271,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "52221509412",
+   "frames": 429,
+   "seconds": 18.18,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "52227178506",
+   "frames": 826,
+   "seconds": 38.06,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "52230867826",
+   "frames": 2082,
+   "seconds": 100.904,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "52285405847",
+   "frames": 450,
+   "seconds": 21.684,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "52459332798",
+   "frames": 967,
+   "seconds": 43.646,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "52639473545",
+   "frames": 451,
+   "seconds": 18.963,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "52663756053",
+   "frames": 619,
+   "seconds": 28.758,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "52774861683",
+   "frames": 1130,
+   "seconds": 56.072,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "52906475525",
+   "frames": 1019,
+   "seconds": 46.888,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "53080754988",
+   "frames": 639,
+   "seconds": 27.335,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "53093515746",
+   "frames": 648,
+   "seconds": 28.458,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "53159808242",
+   "frames": 848,
+   "seconds": 41.736,
+   "threads": 1,
+   "shard": "1/3"
+  },
+  {
+   "video": "18592632588",
+   "frames": 1128,
+   "seconds": 57.094,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "24881886015",
+   "frames": 1441,
+   "seconds": 68.455,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "27107740997",
+   "frames": 1127,
+   "seconds": 51.301,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "28855524125",
+   "frames": 1421,
+   "seconds": 66.764,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "29015928124",
+   "frames": 1082,
+   "seconds": 51.592,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "33442613297",
+   "frames": 2430,
+   "seconds": 113.653,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "34996642719",
+   "frames": 1324,
+   "seconds": 63.438,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "35146145613",
+   "frames": 1681,
+   "seconds": 80.031,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "35219009690",
+   "frames": 1154,
+   "seconds": 56.151,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "41268001962",
+   "frames": 773,
+   "seconds": 36.796,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "42728994306",
+   "frames": 863,
+   "seconds": 40.086,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "43235160681",
+   "frames": 822,
+   "seconds": 39.247,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "47704122306",
+   "frames": 1020,
+   "seconds": 49.935,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "48422312550",
+   "frames": 1098,
+   "seconds": 51.457,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "48925830537",
+   "frames": 681,
+   "seconds": 31.592,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "48938017856",
+   "frames": 470,
+   "seconds": 20.948,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "49104256364",
+   "frames": 855,
+   "seconds": 37.836,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "49361878016",
+   "frames": 1078,
+   "seconds": 51.266,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "49974694347",
+   "frames": 1182,
+   "seconds": 52.729,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "49986240582",
+   "frames": 701,
+   "seconds": 31.714,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "50685420175",
+   "frames": 454,
+   "seconds": 19.571,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "50730132874",
+   "frames": 661,
+   "seconds": 32.474,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "50747609363",
+   "frames": 409,
+   "seconds": 19.292,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "50757545897",
+   "frames": 549,
+   "seconds": 26.21,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "50779805009",
+   "frames": 728,
+   "seconds": 35.654,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "50986712274",
+   "frames": 934,
+   "seconds": 40.386,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "51052713926",
+   "frames": 1305,
+   "seconds": 60.343,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "51513541245",
+   "frames": 643,
+   "seconds": 30.435,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "51564867434",
+   "frames": 320,
+   "seconds": 14.14,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "51815641249",
+   "frames": 529,
+   "seconds": 23.551,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "51828385722",
+   "frames": 1660,
+   "seconds": 77.753,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "51853218995",
+   "frames": 715,
+   "seconds": 32.62,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "51856514703",
+   "frames": 887,
+   "seconds": 43.172,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "51907740028",
+   "frames": 650,
+   "seconds": 31.308,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "51922596545",
+   "frames": 409,
+   "seconds": 18.98,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "51923064451",
+   "frames": 1194,
+   "seconds": 58.768,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "51962572932",
+   "frames": 597,
+   "seconds": 27.741,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "51974495393",
+   "frames": 538,
+   "seconds": 24.503,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "51991451479",
+   "frames": 1241,
+   "seconds": 57.332,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "51993797249",
+   "frames": 500,
+   "seconds": 21.43,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "52021424972",
+   "frames": 794,
+   "seconds": 34.791,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "52036282996",
+   "frames": 689,
+   "seconds": 33.269,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "52040994145",
+   "frames": 930,
+   "seconds": 44.456,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "52058235156",
+   "frames": 2170,
+   "seconds": 101.005,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "52065612239",
+   "frames": 444,
+   "seconds": 19.516,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "52091274367",
+   "frames": 465,
+   "seconds": 21.712,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "52103654873",
+   "frames": 610,
+   "seconds": 28.479,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "52265488856",
+   "frames": 816,
+   "seconds": 37.83,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "52270627051",
+   "frames": 752,
+   "seconds": 34.569,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "52278251659",
+   "frames": 439,
+   "seconds": 19.495,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "52288425765",
+   "frames": 755,
+   "seconds": 33.988,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "52306102332",
+   "frames": 427,
+   "seconds": 18.282,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "52326893657",
+   "frames": 1316,
+   "seconds": 61.254,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "52342275440",
+   "frames": 510,
+   "seconds": 22.031,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "52344741598",
+   "frames": 974,
+   "seconds": 42.921,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "52355335974",
+   "frames": 608,
+   "seconds": 26.758,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "52660362549",
+   "frames": 785,
+   "seconds": 33.486,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "52737439669",
+   "frames": 675,
+   "seconds": 28.028,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "52905722207",
+   "frames": 592,
+   "seconds": 27.829,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "52911335778",
+   "frames": 847,
+   "seconds": 38.417,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "52955209496",
+   "frames": 1010,
+   "seconds": 45.705,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "52984248093",
+   "frames": 1144,
+   "seconds": 49.464,
+   "threads": 1,
+   "shard": "2/3"
+  },
+  {
+   "video": "53085157367",
+   "frames": 576,
+   "seconds": 25.874,
+   "threads": 1,
+   "shard": "2/3"
+  }
+ ],
+ "output_sha256": {
+  "13335596295.npz": "4f9b8a7cabfb1d05c0879fd67375e3c6ab7021fb330cd05898055062d6b721af",
+  "17331353453.npz": "b6ff668b53c2e436d1e981f718a9c9de1cf2bc18ebfab3091e3962f90f2d1c2a",
+  "18592632588.npz": "ecacdc707d4730aada30fc3c3b4e64d710c6a98018b7c5128b23cf2ae4268758",
+  "19079860649.npz": "e1d012039754517fad10668dfa4d973517d900629d50ad20e340bd958f532ff3",
+  "21267401290.npz": "ecae0d05ffae06cac2c6866339e43b4c5eac81e7346d9dc990021de8c0a21d73",
+  "24881886015.npz": "c581346cc40fe3b64c163104038925ea45602a67a1f4fe8ac6e400f2ce518e07",
+  "25545843427.npz": "97d9a214105d757464e5d0603ed1d405049a0d81a7405d81eb2814425ce47660",
+  "26922743731.npz": "eea12d3d1a04ddb6bc0d13457a0e0949a4a2d10efdea237f09b6ea58a33c3381",
+  "27107740997.npz": "6056bc08d3180254a226eedf3b76d031bf840f22398927d7cf0698271b717fa5",
+  "27109494185.npz": "0210102e4a1d3a0250b04f1fc9096ff728d302d617febb86ac0ab0f924f0efa7",
+  "27438014338.npz": "f3947b4a94e229bd4ab5922cc6abb2ba17403399cd4b1c7def3d3de0aec98d9f",
+  "28541329142.npz": "d1b8df3a6c314c1174149cfe0fed0bfca034a4f0022ea7e3f2a5d5c180c38b18",
+  "28582983201.npz": "86f7713eebfbcb7e41c30a0cddc384b5cb0ec77dea7caaa0a191df8c8a328ca3",
+  "28855524125.npz": "bc5a559d4316545dd74f92105e64f0622136491203c53a1e77a3e2a5c2325f3b",
+  "29015928124.npz": "e6876626c10e1d8cae828f327f73eb264ec864638fb9dd6f4cd9c68a3eccee12",
+  "29021603968.npz": "e6876626c10e1d8cae828f327f73eb264ec864638fb9dd6f4cd9c68a3eccee12",
+  "29047239060.npz": "d5e61d4e03babde58bb07d2d2f82fda6c6f59680a92b941a2cd5de4ce2dba677",
+  "29513386332.npz": "8f3eb2185f83e35939bc7bd9434ab4b41e242e78732c38d636417a36de942dcd",
+  "30325167905.npz": "1f4d9e2974cf92db1b8dc33b420f8746212d3fdb258af473eb61c317038de1fd",
+  "30382060590.npz": "628b888eb755b82edb47001f082ed2d83969eee611e4e12fda42125cde05719f",
+  "30699682698.npz": "1c98ccbc07e1afba2f2980927a7e8c63186b02fb5b971d7b8e8600d2c6de6697",
+  "31602670982.npz": "0d7b60f961a4eac4f245908e15c2de4a9ba8fb2f02d0b6e4594556d170d30974",
+  "32140458676.npz": "20a31ef40aa6f0b72ddcbac439cbbcd0637e7201e756101a73bddda8b3196a81",
+  "33442613297.npz": "966505ab2d0b2006027c612b2b7cca02be9db263e1fcd285f247b67820743f5b",
+  "33803189290.npz": "7666d5b7d48ddd82d8308ec0712bcfbd5a7808307376b75adb9a0b3a55d43b47",
+  "34996642719.npz": "2f55b7b900d3c564fe9de07cae20f268353b171232dd866a26203a9b1934f45f",
+  "35144084768.npz": "84d53ae38c0a4905066010ee3a090b349fd1e9c27f420a733c940a63d3936b1d",
+  "35146145613.npz": "bc48b030d634360d4e826498575a070c8bf9e528423da63077a0ef1c6d0284f7",
+  "35219009690.npz": "f798b3ff439dda0e64ac9018559654d38e47d7d50a2077fd25bee4a4bca89273",
+  "38667643656.npz": "23219a91229e65a2e2a5da048fc42fdb7decc198079e8191ae48894fdced9d52",
+  "40355287299.npz": "3bea6af9c72c2561e87a9013c8ab4a6b1f11137cb4c6887aca8b45e9ced81fc0",
+  "41268001962.npz": "70990a46bb296c291f3ff03853b2120a70f0993ddace911fe7fc756d9fbaa957",
+  "42394122179.npz": "640c78c6f7566fbf11e6522ed7ecf31929a71b8d2f3a4e854e5cff9e3598598d",
+  "42728994306.npz": "e759348eca5700c74c969776763a3123633834652882a9167183e3a595732099",
+  "43235160681.npz": "f817a127f2afb8ed61f10ab9281e688c881b9a9d091dd8d42be5f5eff8eff621",
+  "45049694598.npz": "131321422411341abc00100130f6c2a654032dfe15ece9115edc2ad0dd0f376c",
+  "46431791499.npz": "ff79d2fdf083707486ca6d38e6432ddf5cd06f26c3d44af259a5f62de934ec5f",
+  "46435147625.npz": "a3b893363b87ff5661062c5b94cd24b6cb51a8eefa1a40a254baea9f7612004c",
+  "47704122306.npz": "939ecee066395601b0600ef8f51c5bf60e329dce81ebd2964d32f7cfb45ae370",
+  "47957669295.npz": "d3ee19b2b09afb8791a53e42d0bf9e1ed1f068432bfefdb45571dc8e668e8546",
+  "48122821346.npz": "c0cedff0bffeb520bd23bb59fa8636cd9e5faf615689860a88b3024ce7c42b93",
+  "48168996848.npz": "1757c9b99e4e133171eb0312005dcd3326949c4321797d199819d6ea83f0f718",
+  "48422312550.npz": "40eb25cc889ec77a9b4cb5b98e5cfd4903a07ea3438e52b32372cf8d4cc5f4df",
+  "48555393513.npz": "33b85852c3e18aa0e79263c4dde8fda52048a6197122ee66a655062c5396f6ed",
+  "48702737472.npz": "b4265dded1bdb9966e83b5e404e2c3cb2fba2ff441192e315411baaee7bb71a3",
+  "48925830537.npz": "73f683e7f48441ace963e7391f2d03ad24e27a1f2716b17fd6f514be4a74a2f2",
+  "48938017856.npz": "bbe094a8ff688636653c9441db5f380555368f306e7783cd9e1cc1a897f23fbd",
+  "49056150592.npz": "012446f464fb4cfa0aa231b6b0efe4a3f7ea12de0dc3c76c5da196b6b0f39eae",
+  "49104256364.npz": "a83033a68bfcc651bd9e747830b959a164c1b1d460dd6e20bd18c9c183a2e393",
+  "49127679449.npz": "91643b61e6cd07b1439b9d3cf297dcbd56c7cef98721a034945e220f46840976",
+  "49175269235.npz": "fd7ccac4bee20c092bfa322f49039f1cdb07f6fd5cb85a2ea16cf19a42c005fe",
+  "49361878016.npz": "eb53d7f35efa92875eb727768613994aaf644b357efa74a825db600c41c69b18",
+  "49751514232.npz": "02837ec578fc7b30db0c27c75ab30713f520a9abe94cfcea447168b910bb305b",
+  "49810176625.npz": "391a81654596a4a668fc4b9f0e07941274801baac91ad2865b368bedae59e098",
+  "49873920550.npz": "232297f6abbf275c675a673bb8ec0ad0adf825c8b98db6d7d102147af618dc18",
+  "49921964653.npz": "74ac67df5b474da9cfafdab0694346487c03c0e2a966f7aa28c9ea3dd82be88a",
+  "49968590052.npz": "e9c57acea471ed89b5d95ad95d3cc346ebf12f2ee3339ad28ae99c26adb90e5b",
+  "49974694347.npz": "ad70864ca4e076a28df3056fb1cf47a0643d7245f665c0911bb2998f34a2a0e1",
+  "49986240582.npz": "6e2f9b0362cf367547742dfe5b52d673cf9fa5bd205d68e7b7d228d2c0be9dce",
+  "50162190619.npz": "82b4228fbd1cb1d5620804bed2e15b9dee4640f6f3f11247764659d1a2ad517d",
+  "50165129516.npz": "f010f9b521eb6419e829f6d60286c2994fbcd41e6ec44225abbdb315811c9f3f",
+  "50226319770.npz": "a6a160248bb0556a06dc8a7349ff14817d29a3f8dc6da3a99e36c4d53fa0ca41",
+  "50234611771.npz": "4cf4b61fd1a7ad1de019665df77ef3fbf83ca4d9d36cdecd8d08792db30bb9e1",
+  "50270306832.npz": "a4c4436ea712eae496a5a998ab2ebeb85b07ed6f504810403a330e72b76faf96",
+  "50571672955.npz": "86a71fdc0b15ca39890650f71cd0c0f9ce61349d8ab7ecafd72f1a2d8ae57756",
+  "50630424920.npz": "181fb36ff3f33efb5401b488273fd7efb9ed0e8950a9de0a143f900b73bf6b56",
+  "50681534960.npz": "d7afd44ca67a8685fb5911026bc49767b71960d93b7a60ca7e677813eeaaada1",
+  "50685420175.npz": "65a922b2eec231fd9277161f73b751bb5abedaf1045a5d1c22f03006eb6c69e6",
+  "50691559420.npz": "91cdd2d02fb4b497fdfd186cd90b24740ebc2acd2ec804e5c858cd29adb4398d",
+  "50722456474.npz": "39106d4aaa0434e7610dfed3af31c0f104aee39125a44e1e0a821973293af223",
+  "50730132874.npz": "c1e9fc679ed3c18b1c79bd73cc707365c136f738d2e586bacaec85f1fe12f044",
+  "50737710150.npz": "001cf544cddb1bd9ca5166031057d1f95d403cb17c8f8ae8857bed2414d67e15",
+  "50747609363.npz": "1eaa7c4524765db612b590295c86ba2e8bab56a2c7890c57025de0b08a312a50",
+  "50757545897.npz": "2115c2111599da337316d8600eb23fd240a76df1d493c6cbc710c3e46070a7e3",
+  "50779805009.npz": "c5c0a21466ffc36cb74a6fa4ace6978b13ef9e6048fa1a70c2b7cacf97686377",
+  "50808944385.npz": "ce547a91443c0408dd3db2d3d28ce353453a05fd3acbd4b7becf9df17b2c1e24",
+  "50986712274.npz": "1b252fe37abbd9dcf16f71cf00762b293920e87ae190464ea7aec03978212fed",
+  "51017299441.npz": "54c3f76dcbcf50a9a117df72b3b80d0452a636b5e527a101982a95b6f377c917",
+  "51035653483.npz": "b340202da8cf101a34963c4bc88bac25f2c25a71d1b99cf0f2163c437f880aac",
+  "51052713926.npz": "3e1fee74fa09fa72ca12d01f0fa77e21f667eea80b029f062532cc5d94e0b4f6",
+  "51131501640.npz": "a3c92144fcacecb4b438968941a139a4142895606a5b51ba5903cc2ab2cb0f10",
+  "51146516534.npz": "f714cfea61975c9b2c2acf4425d571b0f2ecb8b8025929a03dcdb1f7c7f4d132",
+  "51156423976.npz": "2b506ea4e4de9df7950a9b58dc3a90ba090172fd6441a0bd3b9bb3d9e037fd32",
+  "51174508193.npz": "3315e5b8572b56fbed6e9e1388df765d63bc7fa7866d2a2d5bf9036a82807341",
+  "51194977739.npz": "f96aadfdacdc843066f7776678696b073e230ca0f2a73e2bf507d1d9071496ac",
+  "51195576293.npz": "fc9d7faf20267f4ee9ce83792246bbbd0f97c7bc6689a8b24f9f8a35a86cf263",
+  "51196454667.npz": "731b16ab3b36ce21281558d6953b5bf463227b9be5d0924b67ee2e60d9422b72",
+  "51358309965.npz": "7afcde7a5dd6790880c5e4293f9771c54581fa7ffbe559df7d149224df7fc04f",
+  "51365944152.npz": "198e7198d85d3516d4da5717a57a5ad47b709781f031cb6c0c9ea100ffe4d055",
+  "51513541245.npz": "977c962ba1ae772244339097bf79d52943d4d6eb42a05c14f7e0e5d141aff7ba",
+  "51557245308.npz": "58764d9c6a1407a9de6380b12c65e8302b397f8a119d715ef1b409d5ebec6773",
+  "51564867434.npz": "ddf819f7c274eab9d10f6613ce2e9c59e375a5d34e0d72c2058b5d5568a07707",
+  "51569443007.npz": "ffdef34802c14626506bee6264fa7a7dddf3a96460e940cc4f4ea115b72b55a3",
+  "51619015176.npz": "a199eb79f3db358f5197a454424b58296200b878f36885451c5d975be5f27063",
+  "51640627175.npz": "78b361b82987ab1e08afb0b5d20c193b1f050294debbbb2d0c9bab27943e589e",
+  "51666131105.npz": "28b93daaee348f2287afa2c262fc846b3417b308c6b7156cabe1c46fde7dad40",
+  "51797484957.npz": "8950714829a225866165da493f7bb28d571b891b4c9aac7862e8d931ba9c1ddd",
+  "51801047674.npz": "349459a75740cb5da68bec2ac987c9bc4ac466ca9247455913020ee592aa7b3d",
+  "51813343076.npz": "41dfc442505b9ae834833229b4ced8cd82c269a3fc31617869fd134fca796c6b",
+  "51815641249.npz": "e00b8656e99d9af4857f3b7a95ea13ae2d1f52732f6d7eded748309f92c9bf36",
+  "51821110945.npz": "00398dd1c10f57e381b617332359891caef4aa8fff525ef44cbfe38f65c2df2e",
+  "51822315486.npz": "b47c3accb2d744631d159bd7794db121a04480e25f1b7fde4a6f4f6f08e94881",
+  "51828385722.npz": "8f022120299c4fe8a613bdf8413ab13bdedb04a54202986020100eed7c5d3766",
+  "51849706623.npz": "d58d32b649c2aae1cdadd384575443195eb0e8957dbc89e8500aec789d6a203d",
+  "51850440470.npz": "ce287acb933721ce4b597e43828f6b01bc8fc046a34e97953560b26477429b2b",
+  "51851851628.npz": "b7ba207d132b642ba1309ea245f1dae748e6bd8a920390840c10155eb147365e",
+  "51853159475.npz": "b123977553b7a220c3c6020eb9dc2b774ae7e87207f900a8e1a92ed241c3b77d",
+  "51853218995.npz": "054f377f8ea87562b71c1820e6b00c6f8000e21a2c67cd405ba916d7771a302c",
+  "51854738831.npz": "4fc074c3f077f1e7f2e8767b21a4cd5b36ff47b8e4e688fc5e25ace474e2ab40",
+  "51856514703.npz": "79df2c1f3bbf309824101ab7bffd35fada6e5f13bbe238b54c0225056444501d",
+  "51856804342.npz": "7a7065ef1022bedfcc5a490ddb401063fa91de2ad0a1563216c96df65d9576f2",
+  "51863405337.npz": "68bed0156bc834b46d6a5bc29b3289e9cbe084a8c3f0cca790ba7ef96b01c8bc",
+  "51864484769.npz": "4afe980b8bbeed7a425861b09494a8a5329205fefd420b57e75358a50469bda3",
+  "51865414031.npz": "934fa71d3bc6f16630a3536fda40f45b31d9a270bc211ca30fb83be0bff369f1",
+  "51879134193.npz": "7329ca64acb07d1c4c9d1be70c641653a6819b2ac1875f16cf5230ecf2a5186d",
+  "51883607241.npz": "f16a1ef004cc04ee773f1d14ea500624e92108a4d1fb3e9a8f1ef4edb9cc8e48",
+  "51898637293.npz": "6f50eceeb4cd4a774aaa7415e69776b56e92191de6ad924609f37eabb6e81818",
+  "51907740028.npz": "759a61f706ee7ac8917813fa4d67b25a9a08591975529d967e97701a4ba74e05",
+  "51909559955.npz": "23ffae3fc3a114679452ab98fe41248eb906c8da16be9f9cf7f307b387e26ef7",
+  "51918316554.npz": "f83d2b45184bfdd252d1fac5aba280405a0994baa68c903a4ce0aa76996a1abc",
+  "51922596545.npz": "a5e8ce136c34746eed15d23c3989a36d374825d32cda8769d5ac91bbaeb9871a",
+  "51923064451.npz": "6873c21e079a5dbf9b7d551e940253deddf55bd809fc223aafb04fbe1472d29a",
+  "51923935135.npz": "3de38664cbe61ff480b6fa31d8f0470c7b09e4dea2f3c74b64510607cc213f1f",
+  "51936013776.npz": "1c2db6d1158adef71c11348701349975d4a32035faa7134f62e7ce4ba7f91c50",
+  "51962572932.npz": "484d554deeb393d9cd8a4c95349f8f930ce1e0c4c18212cb0ecaa4c8e6f92338",
+  "51968224744.npz": "655463b1b66b0f78ec9159bc43b90daee1979f4eb676d8045eaa952482fcf3e3",
+  "51970090159.npz": "1cdff7adc69ae6ec0120c1f3a2af3d3769eeb8d57c769572345101aa48246665",
+  "51974495393.npz": "9cf1de221c865db23c2de6951361fc4f2d3f1afab0031fd3d1d3487d84d0e13f",
+  "51991451479.npz": "8c80f3787d4e320973863762c2793ac10830bb10b1689654433adf1aa86d9cc4",
+  "51993797249.npz": "fd1a55b48937d96fe12efb429ce1925926fcdde25953a5577cbea131936ce166",
+  "52018429962.npz": "19b7e0e5935006f5be534005477ad0fd66f1083b1821d950d6986af47be79d91",
+  "52019528845.npz": "5025f20bfdf72927823adbea8d8a10be20e057e76566fb4ab5e4015ddcdaf2b8",
+  "52020580256.npz": "ed036d68761b3268b4e2fb4b6677c094348d207a5edf7b5210d89a76e482ceee",
+  "52021424972.npz": "a6f8414d655cd9ff61489ad4b6672efca19b11913467f7d748581f6c302ed48b",
+  "52036282996.npz": "e289263f03eead390a4f2e4ec07632f34a8f7d374ffb2c15cb3407a1d6750ad2",
+  "52039188217.npz": "ca40f2eac49a03beb4ba570f30dd27a40dcbc7f2c82ceb3626e7109b21997781",
+  "52040994145.npz": "172ea8176d78a71e4663b4dff3ebdcd33b572d2c56f0e875662d752c29ab82ce",
+  "52058235156.npz": "dc50affd8b75a6a39afc4c009fb6de3286fc2947ede7382a89a4ed55eaeeff4e",
+  "52065612239.npz": "43848bfe7a012b2d4cd300023122b1656f3a3c04ff180a12c137e33eb215f137",
+  "52079863242.npz": "f38646221316d37acc91deb441b85ed746b3300f82fb049f913d6ad7a7811fc6",
+  "52088212431.npz": "3699db2b3ecd5d1d604097b8025af80f6acc4e8b6587a633e58185c664dc82a0",
+  "52091274367.npz": "1c9a197d022af3c921a06a2fd99e06cb7c15e5533ef10f7923cb099325c3156c",
+  "52103654873.npz": "9271b19b3f5cfc1d014d974f94d462acbc760a57bcb6a588aafb5dc520bbc1b8",
+  "52211794196.npz": "aa64afdc98aaa97448efbbf24f248328dd6feec5b2012e501d9e42a0158e5745",
+  "52221509412.npz": "ab820be945b31eb71ad49a29130254a204f5fc4cac092f9f17cfed8c247dce58",
+  "52223316995.npz": "1225737d5e83b99d6b0807021e726706044bdcc0cb1eb27b8b4087a0da20f91a",
+  "52227178506.npz": "0397b5dd5648b302827e63cbe4ade591f03cbd342ebae6fa5a1989eab383a8c3",
+  "52230867826.npz": "6ec862c480e1fba79235fd1b7f3c095713419d19cb87afd0a0013dad7d1e7866",
+  "52231725528.npz": "6278f46b4a1b2c6b769aa9ab29e2b9989f0e5f3b1cfc7e48e9aa01808653cdf3",
+  "52265488856.npz": "b037fa78e3338d1010741d6b9c338102c44dd5d0a554c3c352e60a3ec1d14ec8",
+  "52267415630.npz": "8942d0c882494d312fa3782a0f1dfea2c06fafc2d68a3ab5e60eea6ea8e4bcd1",
+  "52270627051.npz": "b0c971b344f7ce98a006e62bebb3deac84ef5d49ad5e1aeda4d36ada771e05af",
+  "52278251659.npz": "6c707c3bdf02edb54749d5a58beed601f38fed87e1358e1beaf13fb8449fde93",
+  "52285405847.npz": "d83bd3379241ce5de9a2e86de2245e8f048b358d9ae2e2a1ea3306233ccc0529",
+  "52288425765.npz": "29d37373b2d91127995c153bf8582c5c9f05f79b9ee435a741220d056f9abbee",
+  "52300997756.npz": "937c6eb9b5c52c1333e71890006f0ef95742567be4bbace5502f52143ce28f95",
+  "52306102332.npz": "ac02e2fea674b44ff8bc505a5df96973fc9072872379b477e2e4a4dc08ad4fa0",
+  "52326893657.npz": "9193c7e969d456ad91352830f03de7b3923d562cceb7b0f2db13685b64a08a1d",
+  "52342275440.npz": "06c4ff00da4d3f1690db3b681c8d054f53b21ad20553a51dd3fc8afc289a1917",
+  "52344741598.npz": "60aaa1ee7bfad00fc10194599397400c6585c0ab45db460254f7beee5cf6c1ee",
+  "52355335974.npz": "b8661d39ef7a662efb991db98969a51cc79c1bb9cbe46413162ec8a1a34861f2",
+  "52402555008.npz": "04d244e8c7fbcea2e818d8ade247af307f5478d1c1f78ee6547dfd0e30b01e17",
+  "52428336453.npz": "688e4218100a198e89d545bf8df8e762c1ad863b861cd9e52bb58fa030f7732d",
+  "52459332798.npz": "ffab1ce756a92492bfbb5765fb368de1cc7a67e1571c341ae2c83a617c5e6cfb",
+  "52463663295.npz": "5eff1e7e55a20101e67072a86b764e9f91127442c8c56be775f9e3aec5317f3f",
+  "52465455105.npz": "9842bc8e3ec4e3004fc2edb203880f00c25580b7043f39adf30211eddd80a068",
+  "52484229807.npz": "4af26dfefe13b9b6d4914332cf908151900412caf0357f08fd39679f8d83b6bb",
+  "52527042670.npz": "6a319a8a9493187dfe0d51694672cbc7c7c4b35624ed5c2d703859b91063a6f0",
+  "52541409045.npz": "607859d96bc88ae1000b72849bbff5922f94be1c3bd99f8f5209249c6b33609c",
+  "52639473545.npz": "4f3f7f28b2c6b0be2e2b110875bb75f924e2a5ac12e549eb834e913c5a49674b",
+  "52648682110.npz": "59cca49af983d1cc38d0d4f0e43e5009cedbe28c733b9a31184a0ffa38786bf7",
+  "52660362549.npz": "a703e9837534066b763e1f265cf8963e5bbd02b1f5dcb7f55671ba3b37396525",
+  "52663756053.npz": "3d2c85a524140bf82fe3fb799061c41309fb9179227adf169ae71713195c87df",
+  "52678323813.npz": "bbbb3ad78317ec4f804fca49d1d487e5d6274fb4540823198afe74b654d966fc",
+  "52737439669.npz": "0220aa5184fd3b52e4d5bd53136b401b3609d75feb20ef2439507b642d83bca4",
+  "52738625825.npz": "10423420a2dcf05ebba57030b70eadd77e64c9a9bf541e16545fb8ccae14d1a0",
+  "52774861683.npz": "99507a38b00c4875dcb5c1c4e9736e928fd237632a680106e5264fcb727499cd",
+  "52862789455.npz": "2beea55fa635c94b8da3777ab09a9d83b8bc4b6d171e2bebc001a17564557e1d",
+  "52866623001.npz": "2e8e060c6162fe3ac3f58083cec0be6bdb1aa36e9e892ad683b347aa5bd45950",
+  "52905722207.npz": "56c6565aeff80103b3b5edfc37a05cb4f1c2c0edb880ab075c3b7b62cb9f443b",
+  "52906475525.npz": "452e0116fc01059a5cf588059063897ecde8144ff63446794ff08602dbaa9205",
+  "52911335778.npz": "79eaa7cb25fb85037d48d91ba98928c572bd4ae3576cee0f83e699e494e7b9bb",
+  "52955209496.npz": "7484910a31f6a8038b5f2514e776c7897972476f875473395363684cc6a831da",
+  "52984248093.npz": "b472b5ea5d52097437cdc6d0baaaa9b0bdc4eaf2dffbb952bc07d44a6df5bda9",
+  "52984250725.npz": "f5a17e1322aff918a2b7d5760a220271387eca9df7bdb8c7cfe77e6f47b5f46c",
+  "53080754988.npz": "c744a9c23fa38130c4bb7559d0f431d33c0cca1846af2a3014e9c8bb1dcc2923",
+  "53085157367.npz": "acb9db2952949aa055aca3c851b510a5c59ac1e8be46fb69329efb13d5385a23",
+  "53093515746.npz": "91eec54e7b98908d560f9d970dcfbbdf037c3aafc2d2c53e4b66fdce0e120ac4",
+  "53094825299.npz": "b4910d09e873b9bf807d23072777b4bba58abd74d894dc1f456322ce92c29fd2",
+  "53159808242.npz": "8aa326baa100c37d0b0b6590616e3fdb8ad73f1644c725c065c7e36f7c4d4f11",
+  "53159810406.npz": "cf0193e8b02df193410eed32d63c783175c60163b301215c00ca680fc85b010e"
+ },
+ "timed_frames": 167228,
+ "timed_seconds": 7841.0,
+ "frames_per_second": 21.3,
+ "ms_per_1000_frames": 46887.9
+}

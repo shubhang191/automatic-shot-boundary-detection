@@ -1,0 +1,243 @@
+{
+ "videos": 191,
+ "events": 2230,
+ "methods": {
+  "R0a AutoShot Raw (p > 0.296)": {
+   "TP": 1847,
+   "FP": 345,
+   "FN": 383,
+   "P": 0.8426,
+   "R": 0.8283,
+   "F1": 0.8354,
+   "recall_hard": 0.875688,
+   "recall_gradual": 0.618932
+  },
+  "X1a PERSIST paper protocol, crop (primary)": {
+   "TP": 1430,
+   "FP": 294,
+   "FN": 800,
+   "P": 0.8295,
+   "R": 0.6413,
+   "F1": 0.7233,
+   "recall_hard": 0.671617,
+   "recall_gradual": 0.507282,
+   "gt_events_outside_paper_coverage": 54
+  },
+  "X1d PERSIST paper protocol, full": {
+   "TP": 1493,
+   "FP": 257,
+   "FN": 737,
+   "P": 0.8531,
+   "R": 0.6695,
+   "F1": 0.7503,
+   "recall_hard": 0.70022,
+   "recall_gradual": 0.533981,
+   "gt_events_outside_paper_coverage": 54
+  },
+  "X1b PERSIST package decoder 0.5, crop": {
+   "TP": 1426,
+   "FP": 226,
+   "FN": 804,
+   "P": 0.8632,
+   "R": 0.6395,
+   "F1": 0.7347,
+   "recall_hard": 0.672717,
+   "recall_gradual": 0.492718
+  },
+  "X1c PERSIST paper decoder, out-of-fold threshold, crop": {
+   "TP": 18020,
+   "FP": 5304,
+   "FN": 4280,
+   "P": 0.7726,
+   "R": 0.8081,
+   "F1": 0.7899,
+   "recall_hard": 0.823157,
+   "recall_gradual": 0.741505,
+   "thresholds_chosen": {
+    "0.15": 4,
+    "0.2": 5,
+    "0.25": 9,
+    "0.3": 18,
+    "0.35": 14
+   },
+   "seconds": 0.2
+  }
+ },
+ "comparisons": {
+  "X1a PERSIST paper protocol, crop (primary) vs R0a": {
+   "F1_a": 0.723318,
+   "F1_b": 0.835369,
+   "P_a": 0.829466,
+   "P_b": 0.842609,
+   "R_a": 0.641256,
+   "R_b": 0.828251,
+   "delta_f1": -0.11205,
+   "ci_low": -0.141041,
+   "ci_high": -0.086219,
+   "p_sign_flip": 0.0001,
+   "reps_positive": 0,
+   "reps_ci_above0": 0,
+   "reps_ci_below0": 1,
+   "delta_by_rep": [
+    -0.11205
+   ],
+   "fp_rejection": 0.147826,
+   "recall_change": -0.186996,
+   "precision_change": -0.013143,
+   "TP_a": 1430,
+   "FP_a": 294,
+   "FN_a": 800,
+   "TP_b": 1847,
+   "FP_b": 345,
+   "FN_b": 383,
+   "per_video": {
+    "videos": 187,
+    "wins": 36,
+    "ties": 22,
+    "losses": 129,
+    "mean_video_delta": -0.126924,
+    "median_video_delta": -0.080808,
+    "groups": 171,
+    "group_wins": 30,
+    "group_losses": 120,
+    "wilcoxon_p": 0.0
+   }
+  },
+  "X1d PERSIST paper protocol, full vs R0a": {
+   "F1_a": 0.750251,
+   "F1_b": 0.835369,
+   "P_a": 0.853143,
+   "P_b": 0.842609,
+   "R_a": 0.669507,
+   "R_b": 0.828251,
+   "delta_f1": -0.085117,
+   "ci_low": -0.111974,
+   "ci_high": -0.060981,
+   "p_sign_flip": 0.0001,
+   "reps_positive": 0,
+   "reps_ci_above0": 0,
+   "reps_ci_below0": 1,
+   "delta_by_rep": [
+    -0.08512
+   ],
+   "fp_rejection": 0.255072,
+   "recall_change": -0.158744,
+   "precision_change": 0.010533,
+   "TP_a": 1493,
+   "FP_a": 257,
+   "FN_a": 737,
+   "TP_b": 1847,
+   "FP_b": 345,
+   "FN_b": 383,
+   "per_video": {
+    "videos": 187,
+    "wins": 40,
+    "ties": 29,
+    "losses": 118,
+    "mean_video_delta": -0.108404,
+    "median_video_delta": -0.047481,
+    "groups": 171,
+    "group_wins": 35,
+    "group_losses": 108,
+    "wilcoxon_p": 0.0
+   }
+  },
+  "X1b vs R0a": {
+   "F1_a": 0.734673,
+   "F1_b": 0.835369,
+   "P_a": 0.863196,
+   "P_b": 0.842609,
+   "R_a": 0.639462,
+   "R_b": 0.828251,
+   "delta_f1": -0.100696,
+   "ci_low": -0.130698,
+   "ci_high": -0.073003,
+   "p_sign_flip": 0.0001,
+   "reps_positive": 0,
+   "reps_ci_above0": 0,
+   "reps_ci_below0": 1,
+   "delta_by_rep": [
+    -0.1007
+   ],
+   "fp_rejection": 0.344928,
+   "recall_change": -0.188789,
+   "precision_change": 0.020587,
+   "TP_a": 1426,
+   "FP_a": 226,
+   "FN_a": 804,
+   "TP_b": 1847,
+   "FP_b": 345,
+   "FN_b": 383,
+   "per_video": {
+    "videos": 187,
+    "wins": 41,
+    "ties": 27,
+    "losses": 119,
+    "mean_video_delta": -0.115105,
+    "median_video_delta": -0.051948,
+    "groups": 171,
+    "group_wins": 34,
+    "group_losses": 110,
+    "wilcoxon_p": 0.0
+   }
+  },
+  "X1c vs R0a": {
+   "F1_a": 0.789935,
+   "F1_b": 0.835369,
+   "P_a": 0.772595,
+   "P_b": 0.842609,
+   "R_a": 0.808072,
+   "R_b": 0.828251,
+   "delta_f1": -0.045433,
+   "ci_low": -0.063415,
+   "ci_high": -0.0282,
+   "p_sign_flip": 0.0001,
+   "reps_positive": 0,
+   "reps_ci_above0": 0,
+   "reps_ci_below0": 10,
+   "delta_by_rep": [
+    -0.04015,
+    -0.0429,
+    -0.04178,
+    -0.05328,
+    -0.04548,
+    -0.04228,
+    -0.04958,
+    -0.04538,
+    -0.04682,
+    -0.04632
+   ],
+   "fp_rejection": -0.537391,
+   "recall_change": -0.020179,
+   "precision_change": -0.070015,
+   "TP_a": 18020,
+   "FP_a": 5304,
+   "FN_a": 4280,
+   "TP_b": 18470,
+   "FP_b": 3450,
+   "FN_b": 3830,
+   "per_video": {
+    "videos": 187,
+    "wins": 63,
+    "ties": 17,
+    "losses": 107,
+    "mean_video_delta": -0.035952,
+    "median_video_delta": -0.014493,
+    "groups": 171,
+    "group_wins": 55,
+    "group_losses": 100,
+    "wilcoxon_p": 0.001881
+   }
+  }
+ },
+ "in_sample_best_threshold_paper_decoder": {
+  "threshold": 0.3,
+  "F1": 0.798579,
+  "note": "chosen on the evaluation videos themselves; reference only"
+ },
+ "published": {
+  "PERSIST_F1_at_0_5": 0.7953,
+  "TransNetV2_F1": 0.7993,
+  "note": "PERSIST paper Table, AutoShot test set (200 videos from MP4); not the same input as here"
+ }
+}

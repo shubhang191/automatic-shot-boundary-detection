@@ -67,7 +67,7 @@ def frames_from_time_segments(segs, fps, n):
 
 
 def transvlm(gt_scenes, pred_scenes, fps, n_frames):
-    """TransVLM's segment scorer (vendored transvlm_eval, unchanged) on frame-based scenes of several videos.
+    """TransVLM's segment scorer (transvlm_eval, installed unchanged from its repository) on frame-based scenes.
     gt_scenes / pred_scenes: {video: scenes}; fps, n_frames: {video: value}. Returns (per_tolerance, ttmean)."""
     from transvlm_eval.pipeline import score
     gt = {v: time_segments(gt_scenes[v], fps[v]) for v in gt_scenes}
