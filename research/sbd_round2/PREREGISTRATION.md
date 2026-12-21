@@ -175,3 +175,10 @@ verifier prediction; peak resident memory of PERSIST inference; parameter counts
   number of repetitions with CI above 0.
 * No hyperparameter search: every feature parameter above is fixed; the only tuned quantity is the decision threshold,
   inside the inner CV.
+
+## 10. Clarifications made before any result (each dated; none was prompted by a result)
+
+* 2026-12-21, before any feature was computed on real candidates: `fl_aff_r2` is the **uncentred** R^2 (share of the
+  flow field's energy explained by the affine model, relative to zero motion). The centred R^2 named in section 5 is
+  about 0 for a pure camera pan (a constant field has no spatial variation to explain), which a synthetic 2-pixel pan
+  showed (centred 0.07); the feature is meant to measure global-motion coherence.
