@@ -85,3 +85,18 @@ def score_table(p, ab):
 
 def flags_table(mc, names):
     return np.array([[r[f] for f in names] for r in mc], np.float32).reshape(-1, len(names))
+
+
+def event_assignment(ab, gt):
+    """For each candidate, the ground-truth transition it is the event-aware positive for (round-1 E04.event_aware's
+    rule: the candidate whose centre is nearest to each overlapping real transition), else None."""
+    out = [None] * len(ab)
+    if not len(ab):
+        return out
+    c = ab.mean(1)
+    for i in range(len(gt) - 1):
+        ga, gb = int(gt[i][1]), int(gt[i + 1][0])
+        hit = np.where((ab[:, 0] - 0.5 <= gb + 0.5) & (ab[:, 1] + 0.5 >= ga - 0.5))[0]
+        if len(hit):
+            out[hit[np.argmin(np.abs(c[hit] - (ga + gb) / 2))]] = (ga, gb)
+    return out
