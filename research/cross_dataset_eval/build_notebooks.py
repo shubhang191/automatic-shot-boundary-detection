@@ -185,10 +185,11 @@ disconnect, choose *Run all* again."""
 NB2 = [
 ("md", "# 02. RAI cross-dataset benchmark (10 videos)\n" + COMMON_MD.format(ds="RAI") + """
 
-The official label files could not be inspected when this was written. The parser therefore works out the numbering base and the end convention from all ten files,
-compares the result with TransVLM's labels, and checks it against the pictures. If any of these checks fails the notebook stops and says why."""),
+The official *RAI dataset* zip only contains **scene** annotations. The shot ground truth comes from the authors' other download, the Imagelab Shot Detector package, which
+has the same ten videos (byte-identical) with one shot file each. Two typing errors in those files are corrected and eight empty shots in video 1 are removed; the exact rows are in
+`xd_labels.py` and in every result JSON. The labels are then compared with TransVLM's and with the pictures, and the notebook stops if they do not line up."""),
 ("code", SETUP),
-("code", PATHS.format(DS="RAI", extra="", rows='    ("RAI zip placed by hand (only if the automatic download fails)", CACHE / "RaiSceneDetection.zip", False),\n')),
+("code", PATHS.format(DS="RAI", extra="", rows='    ("RAI package placed by hand (only if the automatic download fails)", CACHE / "ShotDetector.zip", False),\n')),
 ("code", LOAD.format(ds="rai")),
 ("code", '''
 # 4. RAI VIDEOS AND OFFICIAL SHOT LABELS

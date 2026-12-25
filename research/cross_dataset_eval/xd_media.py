@@ -1,6 +1,6 @@
 """Downloads and constant-memory decoding. Frame i is always the i-th decoded frame (no duplication or dropping), at 48x27
 with ffmpeg's default (bicubic) scaling, as in the application's decode_rgb and AutoShot's own get_frames."""
-import hashlib, os, subprocess, time
+import hashlib, os, shutil, subprocess, time
 from pathlib import Path
 import numpy as np
 
@@ -9,8 +9,11 @@ BBC_VIDEO_MD5 = {1: "cb73c6775b702130c2fedd9e631f33b5", 2: "2cd9b97b8e84597f6dd6
                  4: "65b20eeb99cee8d7ec33ca1c1150a7d8", 5: "55507d9c86865c935ed0fef21445cf4b", 6: "cb5186c2a9f2810ea2a87cb57d30c057",
                  7: "a814828542abdc95c7b218e3a3277646", 8: "75d6ecf1f5d71b8a047e9d7098bbfb71", 9: "93e7220f3da06122787dd58e538f314d",
                  10: "c459ab183bac0fe29cd74104733ff3d5", 11: "52c8358e2f691dfec353c1c014f4ab20"}
-RAI_ZIP_GDRIVE_ID = "1YColUfc3ZuCbiAAHHMYRQVBF2yBikj4N"                      # linked from the official UniMoRe page
-RAI_ZIP_BYTES = 634054048
+# Imagelab Shot Detector package, linked from the official UniMoRe page: the ten RAI videos AND their shot ground truth.
+# (The page's "RAI dataset" zip has the same videos but only scene annotations, so it is not used.)
+RAI_ZIP_GDRIVE_ID = "1YDQQw7SaszbIaY3cpOKltc0C30XAE2in"
+RAI_ZIP_BYTES = 645254074
+RAI_ZIP_SHA256 = "864a8e94e1ff648deb1874bbfdea83e82c0199f8eb761d02c82ae77305e77b66"
 
 
 def md5(path):
@@ -52,28 +55,35 @@ def bbc_video(episode, scratch, drive_copy=None):
 
 
 def rai_archive(drive_dir, scratch):
-    """The official zip: a copy in the RAI Drive folder if the user put one there, else a gdown download to scratch."""
+    """The official package: a copy in the RAI Drive folder if the user put one there, else a gdown download to scratch."""
     for p in sorted(Path(drive_dir).glob("*.zip")):
-        if p.stat().st_size == RAI_ZIP_BYTES:
+        if p.stat().st_size == RAI_ZIP_BYTES and _sha256(p) == RAI_ZIP_SHA256:
             return p
-    dest = Path(scratch) / "RaiSceneDetection.zip"
-    if not (dest.is_file() and dest.stat().st_size == RAI_ZIP_BYTES):
+    dest = Path(scratch) / "ShotDetector.zip"
+    if not (dest.is_file() and _sha256(dest) == RAI_ZIP_SHA256):
         import gdown
         gdown.download(id=RAI_ZIP_GDRIVE_ID, output=str(dest), quiet=False)
-        if not dest.is_file() or dest.stat().st_size != RAI_ZIP_BYTES:
-            raise RuntimeError(f"RAI zip download failed or has an unexpected size. Download RaiSceneDetection.zip in a browser "
-                               f"from the official page and put it in {drive_dir}, then run this cell again.")
+        if not dest.is_file() or _sha256(dest) != RAI_ZIP_SHA256:
+            raise RuntimeError(f"RAI download failed or the file changed. Open https://drive.google.com/file/d/{RAI_ZIP_GDRIVE_ID}/view in a "
+                               f"browser, download it, put the zip in {drive_dir} and run this cell again.")
     return dest
 
 
-def extract_zip(path, out):
+def _sha256(path):
+    import xd_env
+    return xd_env.sha256(path)
+
+
+def extract_rai(path, out):
+    """Only video_rai/ is extracted (the package also has compiled Windows binaries, which are ignored). Returns the folder."""
     import zipfile
-    out = Path(out).resolve(); out.mkdir(parents=True, exist_ok=True)
+    out = Path(out); out.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(path) as z:
         for m in z.infolist():
-            if not (out / m.filename).resolve().is_relative_to(out):
-                raise RuntimeError(f"unsafe path in the archive: {m.filename}")
-        z.extractall(out)
+            name = Path(m.filename)
+            if name.parent.name == "video_rai" and name.name.endswith(("_gt.txt", ".mp4")):
+                with z.open(m) as src, open(out / name.name, "wb") as dst:          # flat copy: archive paths are never used
+                    shutil.copyfileobj(src, dst, 1 << 22)
     return out
 
 

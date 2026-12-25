@@ -5,8 +5,9 @@ transition (a, b) has a = last frame of the outgoing shot and b = first frame of
 
 BBC (checked against the 11 published files): tab-separated "start end", zero-based, inclusive ends, a gap between two
 shots is a gradual transition. Three pairs share one frame (next start == previous end); they are read as hard cuts.
-RAI: the official zip was not available when this was written, so the numbering base (0 or 1) and the end convention
-(inclusive or exclusive) are inferred from all ten files together and the parser stops when they are not clear-cut.
+RAI: the official "RAI dataset" zip only holds SCENE annotations (groups of shots, one-based). The shot ground truth is in
+the authors' other download, the Imagelab Shot Detector package (video_rai/<archive number>_gt.txt): zero-based, inclusive
+ends, gaps for gradual transitions. Its ten videos are byte-identical to 1.mp4 ... 10.mp4 of the dataset zip.
 Every dataset must also pass the detector-free alignment gate (``alignment``) before any score is computed.
 """
 import hashlib, json, re
@@ -23,6 +24,26 @@ BBC_LABEL_MD5 = {1: "6e99acce5adbbd0ae3573dacfaf5fcda", 2: "d181880f7740bc28f313
                  4: "c209c86c18ce8ee244ede85b93cd8c62", 5: "c4fcf643fcbb02fd9d7f743a8eaa9de7", 6: "b7c00a0c62ad053cda9bce1d2315712e",
                  7: "33b0ff64c13fe21ab85703f3269e1c2c", 8: "30237ead696dc829a1ebbb2cea3b2046", 9: "15ce64f0d8edb7e920dcfbfc56025f7b",
                  10: "11b8bd42b0d245fe3bbf49c81d9a09dd", 11: "a7bd2eeee6b21da7d8e81b455e597f7c"}
+# RAI video number (dataset zip, TransVLM) -> archive number (shot detector package), matched by CRC-32 and size of the MP4s
+RAI_ARCHIVE_ID = {"1": "23553", "2": "23557", "3": "23558", "4": "21867", "5": "21829",
+                  "6": "25008", "7": "25009", "8": "25010", "9": "25011", "10": "25012"}
+# Two typing errors in the official files, corrected row by row (written in every result file under labels):
+#  video 4: "11800 11314" follows a shot that ends at 11179, so the start is 11180 (digits swapped).
+#  video 8: "632 621", "622 682" is one cut at 622 where nothing changes in the picture. The cut is at 662: largest frame
+#           difference of the neighbourhood, and also in the authors' own comparison file and in TransVLM's labels.
+RAI_CORRECTIONS = {"4": {(11800, 11314): (11180, 11314)}, "8": {(632, 621): (632, 661), (622, 682): (662, 682)}}
+RAI_LABEL_SHA256 = {
+    "1": "ca37af5543cdb1fd3c6668c75768752918fb12b3180fbedbaf41942b64bed41c",
+    "2": "d2859aea1bd2cd0266b803d943e692178e9c9461498faeac44ca3cb4ed3794b3",
+    "3": "5beb0123279300293d40cfb7ecd174f97d1f3fb07eeb9485f55fce37d1d0aacd",
+    "4": "75db5b130323b6e377e050928ab7d33ef10de67b5dd822ba059d09db4fccd76f",
+    "5": "0ef374ab520ad1ee22cb28613cf9f3fb73ff79592b072447e5377ebd399e5e12",
+    "6": "dcf69cc9bce3c0f9cec3ba22cc5713117c6863b0eab7d4c9c4d877ad76ea89eb",
+    "7": "e4c1b4eac5030efc7f8d987736f6d0f11e2e39e7d3297c05241579a24b937609",
+    "8": "8bdd497f3a7123623b09286bd41c40a39f2ef48ef4380797cba95c90b9cdba9b",
+    "9": "21add8dcc1337343493725d9303882f7555dc1b6d272af0df1add058fc437eca",
+    "10": "b4f9c58f18aa88e3e0e7c86502f25c1f90bce63f742f925067aa1180fb5c6179",
+}
 
 
 class LabelError(ValueError):
@@ -101,62 +122,28 @@ def load_bbc(folder, check_md5=True):
 
 
 # ---------------------------------------------------------------- RAI
-def _video_number(path, root):
-    """Video number 1..10 from the file name, else from the closest folder name."""
-    for part in [path.stem] + [p for p in reversed(path.relative_to(root).parts[:-1])]:
-        nums = {int(x) for x in re.findall(r"\d+", part)} & set(range(1, 11))
-        if len(nums) == 1:
-            return nums.pop()
-    return None
-
-
-def find_rai_files(root, num_frames):
-    """({id: mp4 path}, {id: shot label path}, report). num_frames: {id: frames}, used to tell shot files from others.
-
-    A shot file has two integer columns and ends near the last frame. If several files of one video qualify, a name
-    containing 'shot' (and not 'scene') wins, else the file with the most intervals (scenes group several shots)."""
-    root = Path(root); vids, cands, skipped = {}, {}, []
-    for p in sorted(root.rglob("*")):
-        if not p.is_file() or p.name.startswith(".") or "__MACOSX" in p.parts:
-            continue
-        k = _video_number(p, root)
-        if p.suffix.lower() in (".mp4", ".avi", ".mov") and k:
-            if str(k) in vids:
-                raise LabelError(f"two videos for number {k}: {vids[str(k)].name}, {p.name}")
-            vids[str(k)] = p
-        elif p.suffix.lower() in (".txt", ".csv", ".tsv", "") and k:
-            try:
-                a = read_intervals(p.read_text("utf-8", errors="strict"))
-            except (LabelError, UnicodeDecodeError) as e:
-                skipped.append(f"{p.relative_to(root)}: {e}"); continue
-            n = num_frames[str(k)]
-            if 0.95 * n <= a[-1, 1] <= n + 1:
-                cands.setdefault(str(k), []).append((p, len(a)))
-            else:
-                skipped.append(f"{p.relative_to(root)}: last frame {a[-1, 1]} does not fit a video of {n} frames")
-    labels = {}
-    for k, c in cands.items():
-        named = [x for x in c if re.search("shot", x[0].name + x[0].parent.name, re.I) and not re.search("scene", x[0].name, re.I)]
-        pool = sorted(named or c, key=lambda x: -x[1])
-        if len(pool) > 1 and pool[0][1] == pool[1][1] and pool[0][0].read_bytes() != pool[1][0].read_bytes():
-            raise LabelError(f"video {k}: cannot tell which file holds the shots: {[x[0].name for x in pool]}")
-        labels[k] = pool[0][0]
-    want = {str(i) for i in range(1, 11)}
-    if set(vids) != want or set(labels) != want:
-        listing = [str(p.relative_to(root)) for p in sorted(root.rglob("*")) if p.is_file()][:60]
-        raise LabelError(f"missing videos {sorted(want - set(vids))}, missing shot labels {sorted(want - set(labels))}; "
-                         f"skipped {skipped[:12]}; files {listing}")
-    return vids, labels, dict(skipped=skipped, candidates={k: [(str(p.relative_to(root)), n) for p, n in c] for k, c in cands.items()})
-
-
-def load_rai(label_files, base=None, end=None):
-    """{'1': scenes, ...}. The convention is inferred over all files together unless both values are given."""
-    arrs = {k: read_intervals(Path(p).read_text("utf-8")) for k, p in label_files.items()}
-    conv = infer_convention(list(arrs.values())) if base is None or end is None else dict(base=base, end=end)
-    out, info = {}, {}
+def load_rai(folder, check_sha=True):
+    """{'1': scenes, ...} from the ten official shot files <archive number>_gt.txt in ``folder``. The numbering read from
+    the files themselves must agree with the documented one (zero-based, inclusive)."""
+    arrs, out, info = {}, {}, {}
+    for k, name in RAI_ARCHIVE_ID.items():
+        p = Path(folder) / f"{name}_gt.txt"
+        if not p.is_file():
+            raise LabelError(f"RAI video {k}: {p} is missing")
+        raw = p.read_bytes(); h = hashlib.sha256(raw).hexdigest()
+        if check_sha and h != RAI_LABEL_SHA256[k]:
+            raise LabelError(f"{p.name}: SHA-256 {h} differs from the published file")
+        arrs[k] = read_intervals(raw.decode("utf-8")); info[k] = dict(file=p.name, sha256=h)
+    conv = infer_convention(list(arrs.values()))
+    if (conv["base"], conv["end"]) != (0, "inclusive"):
+        raise LabelError(f"the RAI shot files do not look zero-based and inclusive: {conv}")
     for k, a in arrs.items():
-        s, shared = to_scenes(a, conv["base"], conv["end"])
-        out[k] = s; info[k] = dict(file=Path(label_files[k]).name, first_start=int(s[0, 0]), shared_frame_pairs=shared, **kinds(s))
+        fix = RAI_CORRECTIONS.get(k, {}); a = np.array([fix.get(tuple(map(int, r)), r) for r in a], np.int64)
+        # Video 1 has eight "shots" that end one or two frames before they start, between two halves of one long wipe. They
+        # hold no frame, so they are removed and the two halves are one gradual transition (as in TransVLM's labels).
+        empty = (a[:, 1] < a[:, 0]) & (a[:, 0] - a[:, 1] <= 2)
+        out[k], shared = to_scenes(a[~empty], 0, "inclusive")
+        info[k].update(shared_frame_pairs=shared, corrected_rows=[[list(x), list(y)] for x, y in fix.items()], empty_shots_removed=int(empty.sum()), **kinds(out[k]))
     return out, dict(convention=conv, videos=info)
 
 

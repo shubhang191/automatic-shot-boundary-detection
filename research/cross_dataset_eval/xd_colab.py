@@ -98,20 +98,19 @@ def autoshot_parity(detector, mydrive, n_videos=3):
 
 
 def stage_rai(bench, drive_dir):
-    """Sets the official RAI labels on the benchmark and returns {id: video path}. The ten label files are copied to
+    """Sets the official RAI shot labels on the benchmark and returns {id: video path}. The ten label files are copied to
     <drive_dir>/labels so later sessions only need the zip while a video still has to be decoded."""
-    drive_dir = Path(drive_dir); lab = drive_dir / "labels"; saved = {v: lab / f"{v}.txt" for v in bench.vids}
+    drive_dir = Path(drive_dir); lab = drive_dir / "labels"; names = {v: LB.RAI_ARCHIVE_ID[v] for v in bench.vids}
     need_video = any({"frames48.npy", "omni_v15.json"} & set(bench.missing(v)) for v in bench.vids); videos = {}
-    if need_video or not all(p.is_file() for p in saved.values()):
+    if need_video or not all((lab / f"{n}_gt.txt").is_file() for n in names.values()):
         src = bench.scratch / "rai_source"
         if not (src / ".complete").is_file():
-            shutil.rmtree(src, ignore_errors=True); MD.extract_zip(MD.rai_archive(drive_dir, bench.scratch), src); (src / ".complete").touch()
-        videos, labels, rep = LB.find_rai_files(src, {v: bench.tv_videos[v]["num_frames"] for v in bench.vids})
-        print("label files used:", {k: str(p.relative_to(src)) for k, p in sorted(labels.items(), key=lambda x: int(x[0]))})
-        if rep["skipped"]: print("other files with a video number, not used:", rep["skipped"][:12])
-        lab.mkdir(parents=True, exist_ok=True)
-        for v, p in labels.items(): shutil.copyfile(p, saved[v])
-    gt, info = LB.load_rai(saved); print("RAI label convention:", info["convention"])
+            shutil.rmtree(src, ignore_errors=True); MD.extract_rai(MD.rai_archive(drive_dir, bench.scratch), src); (src / ".complete").touch()
+        videos = {v: src / f"{n}.mp4" for v, n in names.items()}; lab.mkdir(parents=True, exist_ok=True)
+        for n in names.values(): shutil.copyfile(src / f"{n}_gt.txt", lab / f"{n}_gt.txt")
+        if not all(p.is_file() for p in videos.values()):
+            raise RuntimeError("the RAI package does not contain all ten videos")
+    gt, info = LB.load_rai(lab)
     return videos, bench.set_labels(gt, info)
 
 

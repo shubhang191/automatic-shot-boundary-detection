@@ -68,23 +68,22 @@ def test_path_report_and_checked_copy(tmp_path, capsys):
     with pytest.raises(FileNotFoundError, match="Different files"): xd_colab._first_match(tmp_path, ["a"], "0" * 64)
 
 
-def test_rai_staging_from_a_zip(tmp_path, monkeypatch):
-    """The whole RAI label path with a made-up archive: discovery, convention, TransVLM agreement, and no zip next time."""
+def test_rai_staging_from_the_package(tmp_path, monkeypatch):
+    """The whole RAI path with a made-up package: only labels and videos are extracted, and no zip is needed next time."""
     import zipfile
     import xd_benchmark, xd_labels as LB, xd_media as MD
     from conftest import synthetic_video
-    d = tmp_path / "tv/benchmark/labels/rai"; d.mkdir(parents=True); drive = tmp_path / "RAI"; drive.mkdir(); V, G = {}, {}
+    d = tmp_path / "tv/benchmark/labels/rai"; d.mkdir(parents=True); drive = tmp_path / "RAI"; drive.mkdir(); V, G, sha = {}, {}, {}
+    import hashlib
     with zipfile.ZipFile(drive / "x.zip", "w") as z:
-        for i in range(1, 11):
-            sc = synthetic_video(400, seed=i, mean_shot=20)[1]; V[str(i)] = dict(num_frames=400, duration=16.0); G[str(i)] = dict(segments=LB.time_segments(sc))
-            z.writestr(f"Rai/{i}.mp4", b"x"); z.writestr(f"Rai/gt_{i}_shots.txt", "".join(f"{a + 1} {b + 1}\n" for a, b in sc))
-    (d / "videos.json").write_text(json.dumps(V)); (d / "ground_truth.json").write_text(json.dumps(G)); monkeypatch.setattr(MD, "RAI_ZIP_BYTES", (drive / "x.zip").stat().st_size)
+        for k, n in LB.RAI_ARCHIVE_ID.items():
+            sc = synthetic_video(400, seed=int(k), mean_shot=20)[1]; V[k] = dict(num_frames=400, duration=16.0); G[k] = dict(segments=LB.time_segments(sc))
+            t = "".join(f"{a}\t{b}\n" for a, b in sc); sha[k] = hashlib.sha256(t.encode()).hexdigest()
+            z.writestr(f"ShotDetector/video_rai/{n}.mp4", b"x"); z.writestr(f"ShotDetector/video_rai/{n}_gt.txt", t)
+        z.writestr("ShotDetector/x64/Release/ilsd.exe", b"MZ"); z.writestr("ShotDetector/video_rai/25008_comparison.txt", "0 1")
+    (d / "videos.json").write_text(json.dumps(V)); (d / "ground_truth.json").write_text(json.dumps(G)); monkeypatch.setattr(LB, "RAI_LABEL_SHA256", sha)
+    monkeypatch.setattr(MD, "RAI_ZIP_BYTES", (drive / "x.zip").stat().st_size); monkeypatch.setattr(MD, "RAI_ZIP_SHA256", xd_env.sha256(drive / "x.zip"))
     b = xd_benchmark.Benchmark("rai", drive, tmp_path / "tv", scratch=tmp_path / "s"); videos, df = xd_colab.stage_rai(b, drive)
-    assert len(videos) == 10 and b.label_info["convention"]["base"] == 1 and b.gates["label_agreement_transvlm_vs_official"]["F1"] == 1.0 and df.transitions.min() > 5
+    assert len(videos) == 10 and b.gates["label_agreement_transvlm_vs_official"]["F1"] == 1.0 and df.transitions.min() > 5
+    assert sorted(p.suffix for p in (tmp_path / "s/rai/rai_source").iterdir() if p.name != ".complete") == [".mp4"] * 10 + [".txt"] * 10
     (drive / "x.zip").unlink(); monkeypatch.setattr(b, "missing", lambda v: []); assert xd_colab.stage_rai(b, drive)[0] == {}
-
-
-def test_unsafe_archive_is_refused(tmp_path):
-    import zipfile, xd_media as MD
-    with zipfile.ZipFile(tmp_path / "z.zip", "w") as z: z.writestr("../evil.txt", "x")
-    with pytest.raises(RuntimeError, match="unsafe"): MD.extract_zip(tmp_path / "z.zip", tmp_path / "out")

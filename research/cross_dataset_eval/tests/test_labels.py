@@ -48,24 +48,42 @@ def test_bbc_loader(tmp_path):
     with pytest.raises(LB.LabelError, match="episode 1"): LB.load_bbc(tmp_path, check_md5=False)
 
 
-@pytest.mark.parametrize("layout", ["flat", "folders"])
-def test_rai_discovery(tmp_path, layout):
-    for i in range(1, 11):
-        d = tmp_path / "RAI" / (str(i) if layout == "folders" else ""); d.mkdir(parents=True, exist_ok=True)
-        shots, scenes, video = ("shots.txt", "scenes.txt", "video.mp4") if layout == "folders" else (f"{i}_shots.txt", f"{i}_scenes.txt", f"{i}.mp4")
-        (d / video).write_bytes(b"x"); (d / shots).write_text("".join(f"{a} {b}\n" for a, b in SC + 1)); (d / scenes).write_text("1 301\n302 701\n")
-    (tmp_path / "RAI" / "readme.txt").write_text("hello")
-    vids, labels, _ = LB.find_rai_files(tmp_path, {str(i): 701 for i in range(1, 11)})
-    assert len(vids) == len(labels) == 10 and all("shots" in p.name for p in labels.values())
-    gt, info = LB.load_rai(labels); assert info["convention"]["base"] == 1 and all(np.array_equal(s, SC) for s in gt.values())
-    next(tmp_path.rglob("*shots.txt")).unlink()
-    with pytest.raises(LB.LabelError): LB.find_rai_files(tmp_path, {str(i): 900 for i in range(1, 11)})
+def write_rai(folder, shift=0):
+    """Ten label files shaped like the official ones, with their two typing errors and an empty shot in video 1."""
+    for k, n in LB.RAI_ARCHIVE_ID.items():
+        rows = [tuple(r) for r in SC + shift]
+        if k == "1": rows = [(0, 99), (112, 110), (125, 199), (200, 700)]
+        if k == "4": rows = [(0, 11042), (11043, 11179), (11800, 11314), (11315, 11425), (11426, 14759)]
+        if k == "8": rows = [(0, 604), (605, 631), (632, 621), (622, 682), (683, 14999)]
+        (folder / f"{n}_gt.txt").write_text("".join(f"{a}\t{b}\n" for a, b in rows))
+
+
+def test_rai_loader(tmp_path):
+    write_rai(tmp_path); gt, info = LB.load_rai(tmp_path, check_sha=False); v = info["videos"]
+    assert sorted(gt, key=int) == [str(i) for i in range(1, 11)] and np.array_equal(gt["2"], SC)
+    assert scoring.bounds_of_scenes(gt["1"]) == [(99, 125), (199, 200)] and v["1"]["empty_shots_removed"] == 1
+    assert (11179, 11180) in scoring.bounds_of_scenes(gt["4"]) and v["4"]["corrected_rows"] == [[[11800, 11314], [11180, 11314]]]
+    assert scoring.bounds_of_scenes(gt["8"]) == [(604, 605), (631, 632), (661, 662), (682, 683)]
+    with pytest.raises(LB.LabelError, match="SHA-256"): LB.load_rai(tmp_path)
+    write_rai(tmp_path, shift=1); (tmp_path / "23553_gt.txt").write_text("1 100\n101 701\n")
+    for k in ("4", "8"): (tmp_path / f"{LB.RAI_ARCHIVE_ID[k]}_gt.txt").write_text("".join(f"{a} {b}\n" for a, b in SC + 1))
+    with pytest.raises(LB.LabelError, match="zero-based"): LB.load_rai(tmp_path, check_sha=False)
+    (tmp_path / "25012_gt.txt").unlink()
+    with pytest.raises(LB.LabelError, match="missing"): LB.load_rai(tmp_path, check_sha=False)
 
 
 def test_alignment_gate():
     F, sc, _ = synthetic_video(1500, seed=2); d = {"v": legacy.frame_diff(F)}
     assert LB.alignment({"v": sc}, d)["ok"]
     r = LB.alignment({"v": scoring.scenes_from_cuts([(a + 1, b + 1) for a, b in scoring.bounds_of_scenes(sc)], 1500)}, d); assert not r["ok"] and r["modal_offset"] == -1
+
+
+def test_official_rai_files_if_present():
+    import os
+    d = os.environ.get("RAI_GT_DIR")
+    if not d: pytest.skip("set RAI_GT_DIR to check the real files")
+    gt, info = LB.load_rai(d); v = info["videos"].values()
+    assert sum(i["transitions"] for i in v) == 977 and sum(i["hard"] for i in v) == 723 and sum(i["empty_shots_removed"] for i in v) == 8
 
 
 def test_drive_labels_if_present():

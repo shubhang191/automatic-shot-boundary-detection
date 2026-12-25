@@ -113,3 +113,27 @@ def test_exact_sign_flip():
 def test_latex_escapes():
     df = pd.DataFrame([dict(m="A_b & C + D", x=0.5, n=3), dict(m="E", x=np.nan, n=1)]); t = MT.latex(df, [("m", "M", None), ("x", "IoU >= 0.5", ".3f"), ("n", "n", "d")], "c", "l")
     assert r"A\_b \& C $+$ D & 0.500 & 3 \\" in t and "E & -- & 1" in t and r"IoU $\ge$ 0.5" in t
+
+
+SINTEL = ME.xd_env.REPO / "examples" / "inputs" / "sintel excerpt.mp4"
+
+
+@needs_engine
+@pytest.mark.skipif(not SINTEL.is_file(), reason="example video not present")
+def test_real_example_video(bench, tmp_path):
+    """The repository's own example clip: real decoding, the real TinyCut network and every frozen verifier. AutoShot and
+    OmniShotCut need their checkpoints, so their outputs are stand-ins built from the picture changes."""
+    import xd_longvideo as LV
+    from sbd_app.video_io import decode_rgb
+    b, det, tmp, _ = bench; n, _ = MD.decode_raw(SINTEL, 48, 27, tmp_path / "raw"); F = MD.open_raw(tmp_path / "raw", 48, 27)
+    assert n == len(F) and np.array_equal(F, decode_rgb(SINTEL))                        # the application's own decoder
+    d = LV.frame_diff(F); p = np.zeros(n, np.float32); p[:-1] = np.clip(d[1:] * 5, 0, 1); det.v = "1"
+    raw = scoring.official_autoshot_scenes(p); rg = [[int(a), int(z) + 1] for a, z in raw]; prev = 0; full = []
+    for a, z in rg:
+        if a > prev: full.append([prev, a, "Dissolve"])
+        full.append([a, z, "General"]); prev = z
+    if prev < n: full.append([prev, n, "Dissolve"])
+    omni = dict(ranges=[x[:2] for x in full], intra=[x[2] for x in full], inter=["Hard_Cut"] * len(full))
+    pr, tm, info = b.verifiers().run(F, p, omni, det("tinycut").probs(F))
+    assert info["candidates"] > 0 and list(pr) == [c for c, _, _ in ME.CONFIGS] == list(tm)
+    for s in pr.values(): assert s[0, 0] >= 0 and s[-1, 1] <= n - 1 and (s[1:, 0] > s[:-1, 1]).all()

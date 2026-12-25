@@ -44,8 +44,11 @@ Each notebook lists its Drive paths in cell 2 and stops if one is missing. Noteb
 
 - Scenes are zero-based with inclusive ends. A transition `(a, b)` has `a` = last old frame and `b` = first new frame.
 - BBC labels are zero-based and inclusive. Three pairs of shots share one frame and are read as hard cuts.
-- The RAI label format is inferred from all ten files together, because the archive could not be opened when this was written. The run stops if the
-  format is unclear, if the labels agree with TransVLM's at less than F1 0.70, or if hard cuts do not line up with picture changes.
+- RAI shot labels come from the Imagelab Shot Detector package (`<archive number>_gt.txt`, zero-based, inclusive). The page's "RAI dataset" zip only has scene
+  annotations. 977 transitions: 723 hard, 254 gradual. Two rows with typing errors are corrected (videos 4 and 8) and eight empty shots in video 1 are
+  removed; `RAI_CORRECTIONS` in `xd_labels.py` has the rows and the evidence.
+- A run stops if the labels agree with TransVLM's at less than F1 0.70, or if hard cuts do not line up with picture changes. On the real files the agreement
+  is F1 0.926 on RAI, and the largest picture change falls exactly on the labelled frame for 720 of 723 RAI hard cuts and 331 of 343 in BBC episode 10.
 - TransVLM writes a hard cut as a one-frame segment. Its scorer therefore gets `[a/25, b/25]` for predictions and for the official labels. The `official_r2_*`
   columns repeat the official labels with the zero-length hard cuts used in Round 2. On BBC hard cuts TransVLM's start frame varies by one frame.
 
@@ -65,4 +68,4 @@ pip install --no-deps "git+https://github.com/heygen-com/TransVLM@21cf65a#subdir
 SBDV2_LIB=/tmp/sbdv2_build/linux_bin/libsbdv.so python -m pytest research/cross_dataset_eval/tests
 ```
 
-`SBD_RESEARCH_DATA` (SHOT200 data) and `BBC_GT_DIR` (the 11 BBC label files) enable the checks on real data.
+`SBD_RESEARCH_DATA` (SHOT200 data), `RAI_GT_DIR` and `BBC_GT_DIR` (the official label files) enable the checks on real data.
