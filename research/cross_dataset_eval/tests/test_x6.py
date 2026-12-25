@@ -142,16 +142,18 @@ def test_last_digit_noise():
     assert (np.abs(a - b)[ok] <= np.spacing(np.abs(a[ok])) * 1.01).all() and N["v01"]["X59"][0, 3] == N["v01"]["X59"][1, 3]
 
 
-def test_x6_noise_check_accepts_noise_and_rejects_real_differences():
-    want = S.published()["B3_X6"]; rng = np.random.default_rng(0)
-    sd = dict(zip(S.X6_LIMITS, (3, 2, 3, 5e-4, 5e-3, 2e-3, 2e-3, 1e-3)))
-    draw = lambda: {k: want[k] + sd[k] * rng.standard_normal() for k in sd}
-    refits = [draw() for _ in range(10)]; ok = lambda got, w, r=refits: all(x["ok"] for x in S.x6_noise_check(got, w, r))
-    assert ok(draw(), want)
-    for k in sd: assert not ok(draw(), dict(want, **{k: want[k] + 12 * sd[k]})), k                       # outside the noise
-    wide = [{k: want[k] + 50 * sd[k] * rng.standard_normal() for k in sd} for _ in range(10)]
-    assert not ok({k: want[k] + 1.5 * S.X6_LIMITS[k] for k in sd}, want, wide)                            # noisy, but too far
-    same = {k: want[k] for k in sd}; assert ok(same, want, [same] * 3) and not ok(same, dict(want, TP=want["TP"] + 1), [same] * 3)
+def test_committed_x6_is_the_published_recipe():
+    """The committed file loads, belongs to the unchanged B3 and was fitted on features that reproduce r04 exactly."""
+    frozen, m = X6.load(FZ.COMMITTED); want = S.published()["B3_X6"]; p = m["provenance"]
+    assert frozen["features"] == m["features"] == S.feature_names(list(p1.import_sbdv2()[1].FEATS_LOCAL))
+    assert m["frozen_b3_sha256_before"] == m["frozen_b3_sha256_after"] == xd_env.FROZEN_B3_SHA256 == xd_env.sha256(xd_env.FROZEN_B3)
+    assert all(abs(p["r04_x6_row_on_these_features"][k] - want[k]) <= 1e-6 for k in want) and list(p["feature_sha256"]) == m["features"]
+    assert m["trained_on"] == "191 SHOT200 videos" and m["sha256"] == xd_env.sha256(FZ.COMMITTED)
+
+
+def test_feature_digests_find_the_changed_column():
+    T, _ = tables(); vids = sorted(T); a = S.feature_digests(T, vids); T["v02"]["X59"][3, 50] = 9; b = S.feature_digests(T, vids)
+    assert [k for k in a if a[k] != b[k]] == [list(a)[50]]
 
 
 @pytest.mark.skipif(not __import__("os").environ.get("SBD_RESEARCH_DATA") or not __import__("os").environ.get("SBDV2_LIB"), reason="needs SHOT200 data and SBDV2_LIB")

@@ -5,7 +5,11 @@ Regressor(loss="absolute_error", random_state=0) for ga - a and gb - b on the 59
 transitions. Writes frozen_x6_span_postprocessor.joblib, x6_training_rows.npz and MANIFEST.json to --out. B3 is only hashed
 (before and after).
 
-  SBD_RESEARCH_DATA=... SBDV2_LIB=.../libsbdv.so python freeze_x6_postprocessor.py --out DIR
+  SBD_RESEARCH_DATA=... SBDV2_LIB=.../libsbdv.so python freeze_x6_postprocessor.py --out DIR [--tables b_tables.joblib]
+
+The committed frozen_x6/ was made with --tables: the feature values cached by the published r04 run (r2_tables.joblib, "B"),
+because recomputing them on another machine can change their last digits and with them the fitted trees. It is written only
+if these values reproduce r04's published X6 row exactly. x6_training_rows.npz stays out of git (it is derived SHOT200 data).
 
 Any localisation number of the fitted model on SHOT200 is IN-SAMPLE; the out-of-fold numbers are in r04 and notebook 01.
 """
@@ -17,6 +21,7 @@ import xd_env
 import x6_postprocessor as X6
 
 NAME = "frozen_x6_span_postprocessor.joblib"
+COMMITTED = xd_env.HERE / "frozen_x6" / NAME      # the file every benchmark uses
 ROWS = "x6_training_rows.npz"      # saved because another CPU can change the last digit of a feature, and with it the fit
 
 
@@ -60,17 +65,37 @@ def refit_matches(out):
                 np.array_equal(me.predict(z["X"]), frozen["end_model"].predict(z["X"])))
 
 
+def original_tables(path):
+    """Tables in this folder's format from the cached r04 inputs {video: n, ab, y_event, X_cpp, X_p, X_flags, X_gr}."""
+    return {v: dict(n=t["n"], ab=t["ab"], y=t["y_event"], X59=np.concatenate([t[k] for k in ("X_cpp", "X_p", "X_flags", "X_gr")], 1),
+                    X=np.concatenate([t[k] for k in ("X_cpp", "X_p", "X_flags")], 1)) for v, t in joblib.load(path).items()}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0]); ap.add_argument("--out", required=True)
+    ap.add_argument("--tables", help="cached r04 inputs; without it the features are recomputed from the frame caches")
     a = ap.parse_args()
     xd_env.guard("before freezing"); xd_env.check_pins()
     import shot200_tables as S
     from sbdlab import data
-    inputs = data.verify_inputs(); vids = S.videos()
-    assert len(vids) == 191, f"expected the 191 cached videos, found {len(vids)}"
-    digest = S.frame_cache_digest(vids)
-    assert digest == S.CACHE_DIGEST_191, "the frame caches differ from the published study"
-    m = freeze(S.build(vids), vids, data.load_gt(), S.engine()[1], a.out, dict(shot200_inputs=inputs, frame_cache_digest=digest))
+    gt = data.load_gt(); prov = {}
+    if a.tables:
+        tables = original_tables(a.tables); vids = sorted(tables)
+        prov = dict(feature_source="cached inputs of the published r04 run", tables_sha256=xd_env.sha256(a.tables),
+                    ground_truth_sha256=xd_env.sha256(data.root() / "drive/gt_scenes_dict_baseline_v2.pickle"))
+        assert prov["ground_truth_sha256"] == data.EXPECTED_SHA256["drive/gt_scenes_dict_baseline_v2.pickle"]
+    else:
+        prov = dict(feature_source="recomputed from the frame caches", shot200_inputs=data.verify_inputs())
+        vids = S.videos(); prov["frame_cache_digest"] = S.frame_cache_digest(vids)
+        assert prov["frame_cache_digest"] == S.CACHE_DIGEST_191, "the frame caches differ from the published study"
+        tables = S.build(vids)
+    assert len(vids) == 191 and not set(vids) & set(S.EXCLUDED_9), f"expected the 191 cached videos, found {len(vids)}"
+    got, _ = S.b3_x6_r04(tables, vids, gt); want = {k: v for k, v in S.published().items() if k in got}
+    bad = [r for r in S.compare(got, want) if not r["ok"]]
+    if bad: raise SystemExit(f"these features do not reproduce the published r04 rows, nothing was frozen: {bad}")
+    prov.update(r04_x6_row_on_these_features={k: got["B3_X6"][k] for k in want["B3_X6"]}, feature_sha256=S.feature_digests(tables, vids))
+    m = freeze(tables, vids, gt, S.engine()[1], a.out, prov)
+    assert refit_matches(a.out)
     xd_env.guard("after freezing")
     print(json.dumps({k: m[k] for k in ("file", "sha256", "trained_on", "matched_transitions", "frozen_b3_sha256_after")}, indent=1))
 

@@ -153,11 +153,6 @@ def last_digit_noise(tables, vids, seed):
     return out
 
 
-# Largest accepted |published - reproduced| of the X6 row, whatever the refit noise is (counts: 0.1% of the pooled events).
-X6_LIMITS = dict(TP=22, FP=22, FN=22, grad_iou_mean=0.01, grad_iou_ge_05=0.02, grad_start_err_mean=0.05,
-                 grad_end_err_mean=0.05, grad_pred_point_share=0.01)
-
-
 def x6_refits(tables, vids, gt, run, n=10, log=print):
     """X6(iii) rows of ``n`` refits on tables that differ only by last-digit noise."""
     out = []
@@ -167,18 +162,11 @@ def x6_refits(tables, vids, gt, run, n=10, log=print):
     return out
 
 
-def x6_noise_check(got, want, refits, family_alpha=0.01):
-    """Is the published X6 row one more draw of the same recipe? Per quantity: the published value must lie in the
-    prediction interval of the refits (t interval, Bonferroni over the quantities) and within X6_LIMITS of ``got``."""
-    from scipy.stats import t
-    rows = []
-    for k, lim in X6_LIMITS.items():
-        x = np.array([got[k]] + [r[k] for r in refits], float); n = len(x)
-        half = max(t.ppf(1 - family_alpha / (2 * len(X6_LIMITS)), n - 1) * x.std(ddof=1) * np.sqrt(1 + 1 / n), 1e-5)
-        lo, hi = x.mean() - half, x.mean() + half
-        rows.append(dict(quantity=k, published=want[k], reproduced=got[k], refit_min=x.min(), refit_max=x.max(), interval_low=lo,
-                         interval_high=hi, limit=lim, ok=bool(lo <= want[k] <= hi and abs(want[k] - got[k]) <= lim)))
-    return rows
+def feature_digests(tables, vids):
+    """{feature name: SHA-256 of its float32 values over all candidates of ``vids`` in this order} (NaN as one bit pattern)."""
+    import hashlib
+    X = np.concatenate([tables[v]["X59"] for v in vids if len(tables[v]["ab"])]).astype(np.float32); X[np.isnan(X)] = np.nan
+    return {name: hashlib.sha256(X[:, i].tobytes()).hexdigest() for i, name in enumerate(feature_names(engine()[1]))}
 
 
 def published():
