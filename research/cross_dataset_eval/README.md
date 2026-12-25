@@ -9,7 +9,7 @@ model is frozen from SHOT200. Nothing is trained, chosen or tuned on RAI or BBC,
 
 | Notebook | Runtime | Does |
 |---|---|---|
-| `notebooks/01_Freeze_X6_and_Verify_B3_X6_SHOT200.ipynb` | CPU | reproduces the published out-of-fold B3 and X6 numbers, freezes X6 to Drive |
+| `notebooks/01_Freeze_X6_and_Verify_B3_X6_SHOT200.ipynb` | CPU | reproduces the published out-of-fold B3 numbers exactly and the X6 numbers exactly or within measured refit noise, freezes X6 to Drive |
 | `notebooks/02_RAI_CrossDataset_Benchmark.ipynb` | GPU | 10 RAI videos |
 | `notebooks/03_BBC_CrossDataset_Benchmark.ipynb` | GPU | 11 BBC episodes, plus episodes 2, 10 and 11 separately |
 
