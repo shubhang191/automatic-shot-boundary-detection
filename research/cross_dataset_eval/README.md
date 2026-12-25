@@ -9,7 +9,7 @@ model is frozen from SHOT200. Nothing is trained, chosen or tuned on RAI or BBC,
 
 | Notebook | Runtime | Does |
 |---|---|---|
-| `notebooks/01_Freeze_X6_and_Verify_B3_X6_SHOT200.ipynb` | CPU | reproduces the published out-of-fold B3 numbers exactly and the X6 numbers exactly or within measured refit noise, freezes X6 to Drive |
+| `notebooks/01_Freeze_X6_and_Verify_B3_X6_SHOT200.ipynb` | CPU | reproduces the published out-of-fold B3 numbers exactly, checks the frozen X6, shows how far an X6 refit moves on this machine (optional for 02 and 03) |
 | `notebooks/02_RAI_CrossDataset_Benchmark.ipynb` | GPU | 10 RAI videos |
 | `notebooks/03_BBC_CrossDataset_Benchmark.ipynb` | GPU | 11 BBC episodes, plus episodes 2, 10 and 11 separately |
 
@@ -33,6 +33,7 @@ Each notebook lists its Drive paths in cell 2 and stops if one is missing. Noteb
 ## Files
 
 - `x6_postprocessor.py`, `freeze_x6_postprocessor.py`: the standalone X6 span step and the script that freezes it, separately from B3
+- `frozen_x6/`: the frozen X6 file and its manifest, fitted on the cached feature values of the published `r04` run, which reproduce `r04` exactly
 - `shot200_tables.py`: SHOT200 tables, the X6 fit and the reproduction of `e04b` and `r04`
 - `xd_longvideo.py`: chunked replays of the feature code for 50-minute videos
 - `xd_labels.py`: RAI, BBC and TransVLM label parsers, alignment gate
@@ -56,6 +57,9 @@ Each notebook lists its Drive paths in cell 2 and stops if one is missing. Noteb
 
 - 10 and 11 videos are few units. The smallest possible sign-flip p is 0.002 (RAI), 0.001 (BBC) and 0.25 (three episodes).
 - B3 proposes at most 40 rescue peaks per video and some features describe the whole video. Both were set on short clips and are kept frozen.
+- X6 refits are not portable. Its published row is reproduced exactly from the cached `r04` features, but a refit on features recomputed in Colab gave
+  0.330 instead of 0.321 for the share of gradual cuts with IoU >= 0.5 (mean IoU 0.2974 instead of 0.2971). Changes in the last digit of the features are
+  enough to change the fitted trees. The benchmarks therefore use the committed file and never refit.
 - X6 never changes a keep or drop decision, but two learned spans that overlap make the scene builder skip one. The count is in `*_b3_details.csv`.
 - The training videos of the shipped Clean TinyCut S are not documented in this repository, so exposure to BBC cannot be ruled out for rows 10, 10b and 11.
 - The chunked replays are bit-identical to the original code, except two whole-video statistics and TinyCut's cumulative sums (differences of rounding size).
