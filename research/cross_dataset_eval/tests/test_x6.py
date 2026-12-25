@@ -96,9 +96,16 @@ def test_freeze_round_trip(tmp_path):
     assert m["frozen_b3_sha256_before"] == m["frozen_b3_sha256_after"] == b3 == xd_env.FROZEN_B3_SHA256
     ms, me, _ = S.fit_x6(T, sorted(T), gt); X = T["v03"]["X59"]
     assert np.array_equal(ms.predict(X), frozen["start_model"].predict(X)) and np.array_equal(me.predict(X), frozen["end_model"].predict(X))
+    assert FZ.refit_matches(tmp_path / "x6")
     with pytest.raises(FileExistsError): FZ.freeze(T, sorted(T), gt, names, tmp_path / "x6")
     with open(tmp_path / "x6" / FZ.NAME, "ab") as f: f.write(b"x")
     with pytest.raises(RuntimeError): X6.load(tmp_path / "x6" / FZ.NAME)
+
+
+def test_changed_training_rows_are_refused(tmp_path):
+    T, gt = tables(); FZ.freeze(T, sorted(T), gt, list(p1.import_sbdv2()[1].FEATS_LOCAL), tmp_path)
+    with open(tmp_path / FZ.ROWS, "ab") as f: f.write(b"x")
+    with pytest.raises(RuntimeError): FZ.refit_matches(tmp_path)
 
 
 def test_published_numbers_are_readable():
@@ -109,8 +116,42 @@ def test_published_numbers_are_readable():
 
 def test_reproduction_code_path(tmp_path, monkeypatch):
     """The functions notebook 01 calls, on synthetic tables with one repetition: complete, comparable output."""
-    T, gt = tables(); vids = sorted(T); got = dict(e04b=S.b3_e04b(T, vids, gt, reps=1)); got.update(S.b3_x6_r04(T, vids, gt, reps=1))
+    T, gt = tables(); vids = sorted(T); got = dict(e04b=S.b3_e04b(T, vids, gt, reps=1)); r04, run = S.b3_x6_r04(T, vids, gt, reps=1); got.update(r04)
     rows = S.compare(got, S.published()); assert len(rows) == 3 + 8 + 8 and got["B3_native"]["n_gradual"] == got["B3_X6"]["n_gradual"] > 0
+    again = S.x6_r04(T, vids, gt, run); assert again == r04["B3_X6"]
+    refits = S.x6_refits(T, vids, gt, run, n=3, log=None)
+    assert all(r["TP"] + r["FN"] == again["TP"] + again["FN"] for r in refits)
+
+
+def test_last_digit_noise_can_change_the_fit():
+    """Why notebook 01 measures refit noise: with values that differ only in rounding, a last-digit change moves the spans."""
+    T, gt = tables(40); vids = sorted(T); rng = np.random.default_rng(0)
+    for t in T.values():
+        x = np.round(t["X59"], 1); t["X59"] = np.where(rng.random(x.shape) < 0.5, np.nextafter(x, np.float32(np.inf)), x).astype(np.float32)
+    X = np.concatenate([T[v]["X59"] for v in vids]); a = S.fit_x6(T, vids, gt)[0].predict(X); N = S.last_digit_noise(T, vids, 0)
+    b = S.fit_x6(N, vids, gt)[0].predict(np.concatenate([N[v]["X59"] for v in vids]))
+    assert (np.round(a) != np.round(b)).any()
+
+
+def test_last_digit_noise():
+    T, _ = tables(); vids = sorted(T); T["v00"]["X59"][:, 40] = 1; T["v01"]["X59"][:2, 3] = 0.25
+    before = {v: t["X59"].copy() for v, t in T.items()}; N = S.last_digit_noise(T, vids, 0)
+    for v in vids: assert np.array_equal(T[v]["X59"], before[v], equal_nan=True) and N[v]["ab"] is T[v]["ab"]
+    a, b = (np.concatenate([t[v]["X59"] for v in vids]) for t in (T, N)); ok = np.isfinite(a)
+    assert np.array_equal(np.isnan(a), np.isnan(b)) and 0.5 < (a != b)[ok].mean() < 0.8
+    assert (np.abs(a - b)[ok] <= np.spacing(np.abs(a[ok])) * 1.01).all() and N["v01"]["X59"][0, 3] == N["v01"]["X59"][1, 3]
+
+
+def test_x6_noise_check_accepts_noise_and_rejects_real_differences():
+    want = S.published()["B3_X6"]; rng = np.random.default_rng(0)
+    sd = dict(zip(S.X6_LIMITS, (3, 2, 3, 5e-4, 5e-3, 2e-3, 2e-3, 1e-3)))
+    draw = lambda: {k: want[k] + sd[k] * rng.standard_normal() for k in sd}
+    refits = [draw() for _ in range(10)]; ok = lambda got, w, r=refits: all(x["ok"] for x in S.x6_noise_check(got, w, r))
+    assert ok(draw(), want)
+    for k in sd: assert not ok(draw(), dict(want, **{k: want[k] + 12 * sd[k]})), k                       # outside the noise
+    wide = [{k: want[k] + 50 * sd[k] * rng.standard_normal() for k in sd} for _ in range(10)]
+    assert not ok({k: want[k] + 1.5 * S.X6_LIMITS[k] for k in sd}, want, wide)                            # noisy, but too far
+    same = {k: want[k] for k in sd}; assert ok(same, want, [same] * 3) and not ok(same, dict(want, TP=want["TP"] + 1), [same] * 3)
 
 
 @pytest.mark.skipif(not __import__("os").environ.get("SBD_RESEARCH_DATA") or not __import__("os").environ.get("SBDV2_LIB"), reason="needs SHOT200 data and SBDV2_LIB")

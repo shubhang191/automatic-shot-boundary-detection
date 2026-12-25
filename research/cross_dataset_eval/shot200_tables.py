@@ -71,9 +71,8 @@ def build(vids, log=print):
     return out
 
 
-def fit_x6(tables, vids, gt):
-    """The two X6(iii) regressors, fitted on the event-aware matched transitions of ``vids`` in this order."""
-    from sklearn.ensemble import HistGradientBoostingRegressor
+def x6_training_rows(tables, vids, gt):
+    """(X, start offsets, end offsets) of the event-aware matched transitions of ``vids`` in this order."""
     X, ys, ye = [], [], []
     for v in vids:
         t = tables[v]
@@ -82,10 +81,20 @@ def fit_x6(tables, vids, gt):
         for i, g in enumerate(event_assignment(t["ab"], gt[v])):
             if g is not None:
                 X.append(t["X59"][i]); ys.append(g[0] - t["ab"][i, 0]); ye.append(g[1] - t["ab"][i, 1])
-    X = np.array(X)
+    return np.array(X), np.array(ys), np.array(ye)
+
+
+def fit_x6_rows(X, ys, ye):
+    from sklearn.ensemble import HistGradientBoostingRegressor
     ms = HistGradientBoostingRegressor(loss="absolute_error", random_state=0).fit(X, ys)
     me = HistGradientBoostingRegressor(loss="absolute_error", random_state=0).fit(X, ye)
-    return ms, me, len(X)
+    return ms, me
+
+
+def fit_x6(tables, vids, gt):
+    """The two X6(iii) regressors and the number of transitions they were fitted on."""
+    X, ys, ye = x6_training_rows(tables, vids, gt)
+    return *fit_x6_rows(X, ys, ye), len(X)
 
 
 def b3_e04b(tables, vids, gt, reps=10):
@@ -98,25 +107,78 @@ def b3_e04b(tables, vids, gt, reps=10):
     return dict(F1_mean=float(np.mean(f)), F1_min=float(min(f)), F1_max=float(max(f)))
 
 
-def b3_x6_r04(tables, vids, gt, reps=10):
-    """r04's B3 (native spans) and X6(iii) rows with source groups: pooled counts and localisation of gradual events."""
-    groups = common.source_groups(vids); run = oofrun.run_arm(tables, vids, gt, groups, reps=reps)
-    native, learned = [], []
-    for r in range(reps):
-        fo = run["fold_of"][r]; nat, lrn = {}, {}
+def pooled_rows(preds, vids, gt):
+    """Pooled counts and localisation of gradual events over repetitions (r04's rows)."""
+    m = stats2.micro(stats2.pool([{v: scoring.count(gt[v], p[v]) for v in vids} for p in preds]))
+    m.update(segments.summarise_events([r for p in preds for v in vids for r in segments.event_table(gt[v], p[v])]))
+    return m
+
+
+def x6_r04(tables, vids, gt, run):
+    """r04's X6(iii) row on the out-of-fold B3 decisions of ``run``: they stay fixed, only the span models are fitted."""
+    learned = []
+    for fo, kept in zip(run["fold_of"], run["kept"]):
+        lrn = {}
         for f in range(5):
             ms, me, _ = fit_x6(tables, [v for v in vids if fo[v] != f], gt)
             for v in (v for v in vids if fo[v] == f):
-                t = tables[v]; keep = run["kept"][r][v]
-                nat[v] = cv.scenes_from_keep(t, keep)
-                lrn[v] = X6.apply(dict(start_model=ms, end_model=me), t["ab"], keep, t["X59"], t["n"])["scenes"] if len(t["ab"]) else nat[v]
-        native.append(nat); learned.append(lrn)
-    out = {}
-    for name, preds in (("B3_native", native), ("B3_X6", learned)):
-        m = stats2.micro(stats2.pool([{v: scoring.count(gt[v], p[v]) for v in vids} for p in preds]))
-        rows = [r for p in preds for v in vids for r in segments.event_table(gt[v], p[v])]
-        m.update(segments.summarise_events(rows)); out[name] = m
+                t = tables[v]
+                lrn[v] = (X6.apply(dict(start_model=ms, end_model=me), t["ab"], kept[v], t["X59"], t["n"])["scenes"]
+                          if len(t["ab"]) else cv.scenes_from_keep(t, kept[v]))
+        learned.append(lrn)
+    return pooled_rows(learned, vids, gt)
+
+
+def b3_x6_r04(tables, vids, gt, reps=10):
+    """(r04's B3 (native spans) and X6(iii) rows with source groups, the out-of-fold B3 run they share)."""
+    run = oofrun.run_arm(tables, vids, gt, common.source_groups(vids), reps=reps)
+    native = [{v: cv.scenes_from_keep(tables[v], kept[v]) for v in vids} for kept in run["kept"]]
+    return dict(B3_native=pooled_rows(native, vids, gt), B3_X6=x6_r04(tables, vids, gt, run)), run
+
+
+def last_digit_noise(tables, vids, seed):
+    """The same tables with every non-integer feature value moved by -1, 0 or +1 float32 step (about 1e-7 of its size),
+    the size of difference another CPU or compiler makes. Equal values of a column move together, so ties stay ties."""
+    rng = np.random.default_rng(seed); use = [v for v in vids if len(tables[v]["ab"])]
+    X = np.concatenate([tables[v]["X59"] for v in use]).astype(np.float32)
+    for c in range(X.shape[1]):
+        ok = np.isfinite(X[:, c]); w, inv = np.unique(X[ok, c], return_inverse=True)
+        if (w == np.round(w)).all():
+            continue                                          # flags and integer lengths have no rounding error
+        step = np.where(w == 0, 0, rng.integers(-1, 2, len(w)))
+        X[ok, c] = np.where(step == 0, w, np.nextafter(w, np.where(step > 0, np.inf, -np.inf).astype(np.float32)))[inv]
+    out = dict(tables); at = 0
+    for v in use:
+        k = len(tables[v]["ab"]); out[v] = dict(tables[v], X59=X[at:at + k]); at += k
     return out
+
+
+# Largest accepted |published - reproduced| of the X6 row, whatever the refit noise is (counts: 0.1% of the pooled events).
+X6_LIMITS = dict(TP=22, FP=22, FN=22, grad_iou_mean=0.01, grad_iou_ge_05=0.02, grad_start_err_mean=0.05,
+                 grad_end_err_mean=0.05, grad_pred_point_share=0.01)
+
+
+def x6_refits(tables, vids, gt, run, n=10, log=print):
+    """X6(iii) rows of ``n`` refits on tables that differ only by last-digit noise."""
+    out = []
+    for s in range(n):
+        out.append(x6_r04(last_digit_noise(tables, vids, s), vids, gt, run))
+        if log: log(f"X6 refit {s + 1}/{n}")
+    return out
+
+
+def x6_noise_check(got, want, refits, family_alpha=0.01):
+    """Is the published X6 row one more draw of the same recipe? Per quantity: the published value must lie in the
+    prediction interval of the refits (t interval, Bonferroni over the quantities) and within X6_LIMITS of ``got``."""
+    from scipy.stats import t
+    rows = []
+    for k, lim in X6_LIMITS.items():
+        x = np.array([got[k]] + [r[k] for r in refits], float); n = len(x)
+        half = max(t.ppf(1 - family_alpha / (2 * len(X6_LIMITS)), n - 1) * x.std(ddof=1) * np.sqrt(1 + 1 / n), 1e-5)
+        lo, hi = x.mean() - half, x.mean() + half
+        rows.append(dict(quantity=k, published=want[k], reproduced=got[k], refit_min=x.min(), refit_max=x.max(), interval_low=lo,
+                         interval_high=hi, limit=lim, ok=bool(lo <= want[k] <= hi and abs(want[k] - got[k]) <= lim)))
+    return rows
 
 
 def published():

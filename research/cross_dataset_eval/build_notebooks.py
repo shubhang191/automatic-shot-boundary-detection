@@ -60,7 +60,7 @@ NB1 = [
 This notebook needs no GPU. It
 
 1. checks the SHA-256 of every SHOT200 input and of the 191 frame caches,
-2. reproduces the published **out-of-fold** numbers of B3 (`e04b`, `r04`) and X6 (`r04`),
+2. reproduces the published **out-of-fold** numbers of B3 (`e04b`, `r04`) exactly, and those of X6 (`r04`) exactly or within its measured refit noise,
 3. fits the X6 span post-processor once on all 191 videos and saves it to Drive with its own `MANIFEST.json`.
 
 The frozen B3 file is only read. Its SHA-256 is checked at the start and at the end. The sealed 100-video collection is not used anywhere."""),
@@ -90,32 +90,38 @@ print(sum(len(t["ab"]) for t in tables.values()), "candidates")
 # 5. REPRODUCE THE PUBLISHED OUT-OF-FOLD NUMBERS: 10 fold seeds x 5 folds, each fold with its own threshold and span models.
 import pandas as pd
 got = {"e04b": S.b3_e04b(tables, vids, gt)}; print("e04b B3:", got["e04b"], flush=True)
-got.update(S.b3_x6_r04(tables, vids, gt))
+rows, b3_run = S.b3_x6_r04(tables, vids, gt); got.update(rows)
 check = pd.DataFrame(S.compare(got, S.published())); display(check)
-rates = check[check.published.abs() <= 1]; worst = (rates.published - rates.reproduced).abs().max()
-if check.ok.all(): print("All published B3 and X6 numbers are reproduced exactly.")
-elif worst <= 0.0005: print(f"Close but not identical (largest rate difference {worst:.6f}). Usually another CPU or library build. Keep this table with the results.")
-else: raise RuntimeError(f"B3 or X6 is NOT reproduced (largest rate difference {worst:.4f}). X6 was not frozen.")
+if not check[check.block != "B3_X6"].ok.all(): raise RuntimeError("B3 is NOT reproduced exactly. X6 was not frozen.")
+print("B3 is reproduced exactly.")
+
+# X6 is a boosted absolute-error fit: a change in the last digit of a feature (another CPU or compiler) can change its trees.
+# If its row is not identical, refit it 10 times with last-digit noise and test that the published row is one of those draws.
+exact, noise = bool(check.ok.all()), None
+if exact: print("X6 is reproduced exactly.")
+else:
+    noise = pd.DataFrame(S.x6_noise_check(got["B3_X6"], S.published()["B3_X6"], S.x6_refits(tables, vids, gt, b3_run))); display(noise)
+    if not noise.ok.all(): raise RuntimeError("X6 differs from the published row by more than its refit noise. X6 was not frozen.")
+    print("X6 is not identical, but the published row lies within its refit noise. Report X6 with this table.")
 '''),
 ("code", '''
 # 6. FREEZE X6 ON ALL 191 VIDEOS. An existing frozen file is never overwritten; it is checked and refitted for comparison.
 import json, numpy as np, tempfile
 import freeze_x6_postprocessor as FZ, x6_postprocessor as X6
-prov = dict(shot200_inputs=data.verify_inputs(), frame_cache_digest=S.frame_cache_digest(vids), reproduction_exact=bool(check.ok.all()))
+prov = dict(shot200_inputs=data.verify_inputs(), frame_cache_digest=S.frame_cache_digest(vids), b3_reproduced_exactly=True, x6_reproduced_exactly=exact,
+            x6_refit_noise=None if noise is None else noise.to_dict("records"))
 if (X6_DIR / FZ.NAME).is_file():
     frozen, man = X6.load(X6_DIR / FZ.NAME); print("already frozen; the file was kept")
 else:
     man = FZ.freeze(tables, vids, gt, S.engine()[1], X6_DIR, prov); frozen, man = X6.load(X6_DIR / FZ.NAME)
-ms, me, n_fit = S.fit_x6(tables, vids, gt); X = np.concatenate([tables[v]["X59"] for v in vids if len(tables[v]["ab"])])
-same = np.array_equal(ms.predict(X), frozen["start_model"].predict(X)) and np.array_equal(me.predict(X), frozen["end_model"].predict(X))
-print("a fresh fit gives identical predictions:", same)
-assert same, "the frozen X6 on Drive was not fitted on this data"
+same = FZ.refit_matches(X6_DIR); print("a fresh fit on the saved training rows gives identical predictions:", same)
+assert same, "the frozen X6 on Drive does not match its saved training rows"
 print(json.dumps({k: man[k] for k in ("file", "sha256", "trained_on", "matched_transitions", "frozen_b3_sha256_before", "frozen_b3_sha256_after")}, indent=1))
 '''),
 ("code", '''
 # 7. FINAL CHECK AND SUMMARY
 print(xd_env.guard("at the end"))
-xd_env.write_json(MYDRIVE / "SBD_CrossDataset_Eval/results_shot200/x6_b3_reproduction.json", dict(rows=check.to_dict("records"), x6_sha256=man["sha256"]))
+xd_env.write_json(MYDRIVE / "SBD_CrossDataset_Eval/results_shot200/x6_b3_reproduction.json", dict(rows=check.to_dict("records"), x6_refit_noise=None if noise is None else noise.to_dict("records"), x6_sha256=man["sha256"]))
 print("Frozen X6:", X6_DIR / FZ.NAME); print("SHA-256:  ", man["sha256"]); print("Next: 02_RAI_CrossDataset_Benchmark.ipynb")
 '''),
 ]
