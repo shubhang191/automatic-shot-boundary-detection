@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering
+\caption{RAI, 10 videos: transvlm.}
+\label{tab:rai_all10_transvlm}
+\begin{tabular}{lrrrrrr}
+\toprule
+Method & Off. case F1 & Off. time F1 & Off. mABE (s) & TV case F1 & TV time F1 & TV mABE (s) \\
+\midrule
+AutoShot Raw & 0.9219 & 0.7042 & 0.1242 & 0.9111 & 0.6501 & 0.1471 \\
+AutoShot Hysteresis & 0.9220 & 0.7195 & 0.1187 & 0.9113 & 0.6640 & 0.1427 \\
+AutoShot $+$ C$+$$+$ SBDV2 & 0.9089 & 0.6851 & 0.1016 & 0.8911 & 0.6238 & 0.1248 \\
+AutoShot $+$ Legacy Python & 0.9014 & 0.6783 & 0.0967 & 0.8879 & 0.6207 & 0.1184 \\
+AutoShot $+$ Frozen B3 & 0.9015 & 0.6815 & 0.1008 & 0.8907 & 0.6265 & 0.1236 \\
+AutoShot $+$ Frozen B3 $+$ Frozen X6 & 0.9018 & 0.7081 & 0.0899 & 0.8911 & 0.6501 & 0.1151 \\
+OmniShotCut v1.5 Raw & 0.8946 & 0.7289 & 0.1760 & 0.8919 & 0.6858 & 0.2946 \\
+OmniShotCut v1.5 $+$ C$+$$+$ SBDV2 & 0.9121 & 0.7635 & 0.1590 & 0.9007 & 0.7117 & 0.2668 \\
+OmniShotCut v1.5 $+$ Legacy Python & 0.9175 & 0.7645 & 0.1676 & 0.9057 & 0.7122 & 0.2718 \\
+Clean TinyCut S Raw & 0.8851 & 0.7654 & 0.0652 & 0.8844 & 0.7203 & 0.1027 \\
+Clean TinyCut S (close=3 decoder) & 0.8869 & 0.7664 & 0.0634 & 0.8862 & 0.7212 & 0.1009 \\
+Clean TinyCut S $+$ C$+$$+$ SBDV2 & 0.8914 & 0.7688 & 0.0632 & 0.8856 & 0.7184 & 0.0988 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,121 @@
+config,method,video,TP,FP,FN,F1
+01_autoshot_raw,AutoShot Raw,1,100,6,4,0.9523809523809523
+01_autoshot_raw,AutoShot Raw,2,57,7,3,0.9193548387096774
+01_autoshot_raw,AutoShot Raw,3,102,7,2,0.9577464788732394
+01_autoshot_raw,AutoShot Raw,4,136,6,10,0.9444444444444444
+01_autoshot_raw,AutoShot Raw,5,65,5,15,0.8666666666666667
+01_autoshot_raw,AutoShot Raw,6,52,7,2,0.9203539823008849
+01_autoshot_raw,AutoShot Raw,7,106,15,3,0.9217391304347826
+01_autoshot_raw,AutoShot Raw,8,185,5,11,0.9585492227979274
+01_autoshot_raw,AutoShot Raw,9,61,33,0,0.7870967741935484
+01_autoshot_raw,AutoShot Raw,10,63,27,0,0.8235294117647058
+02_autoshot_hysteresis,AutoShot Hysteresis,1,100,5,4,0.9569377990430622
+02_autoshot_hysteresis,AutoShot Hysteresis,2,57,6,3,0.926829268292683
+02_autoshot_hysteresis,AutoShot Hysteresis,3,102,7,2,0.9577464788732394
+02_autoshot_hysteresis,AutoShot Hysteresis,4,136,6,10,0.9444444444444444
+02_autoshot_hysteresis,AutoShot Hysteresis,5,65,4,15,0.87248322147651
+02_autoshot_hysteresis,AutoShot Hysteresis,6,52,7,2,0.9203539823008849
+02_autoshot_hysteresis,AutoShot Hysteresis,7,106,15,3,0.9217391304347826
+02_autoshot_hysteresis,AutoShot Hysteresis,8,185,5,11,0.9585492227979274
+02_autoshot_hysteresis,AutoShot Hysteresis,9,61,33,0,0.7870967741935484
+02_autoshot_hysteresis,AutoShot Hysteresis,10,63,27,0,0.8235294117647058
+03_autoshot_cpp,AutoShot + C++ SBDV2,1,100,0,4,0.9803921568627451
+03_autoshot_cpp,AutoShot + C++ SBDV2,2,56,1,4,0.9572649572649573
+03_autoshot_cpp,AutoShot + C++ SBDV2,3,100,0,4,0.9803921568627451
+03_autoshot_cpp,AutoShot + C++ SBDV2,4,119,3,27,0.8880597014925373
+03_autoshot_cpp,AutoShot + C++ SBDV2,5,39,3,41,0.639344262295082
+03_autoshot_cpp,AutoShot + C++ SBDV2,6,51,6,3,0.918918918918919
+03_autoshot_cpp,AutoShot + C++ SBDV2,7,106,10,3,0.9422222222222222
+03_autoshot_cpp,AutoShot + C++ SBDV2,8,181,3,15,0.9526315789473684
+03_autoshot_cpp,AutoShot + C++ SBDV2,9,61,33,0,0.7870967741935484
+03_autoshot_cpp,AutoShot + C++ SBDV2,10,63,27,0,0.8235294117647058
+04_autoshot_python,AutoShot + Legacy Python,1,97,0,7,0.9651741293532339
+04_autoshot_python,AutoShot + Legacy Python,2,57,1,3,0.9661016949152542
+04_autoshot_python,AutoShot + Legacy Python,3,100,0,4,0.9803921568627451
+04_autoshot_python,AutoShot + Legacy Python,4,108,5,38,0.833976833976834
+04_autoshot_python,AutoShot + Legacy Python,5,39,7,41,0.6190476190476191
+04_autoshot_python,AutoShot + Legacy Python,6,51,6,3,0.918918918918919
+04_autoshot_python,AutoShot + Legacy Python,7,106,12,3,0.933920704845815
+04_autoshot_python,AutoShot + Legacy Python,8,186,6,10,0.9587628865979382
+04_autoshot_python,AutoShot + Legacy Python,9,61,34,0,0.782051282051282
+04_autoshot_python,AutoShot + Legacy Python,10,63,29,0,0.8129032258064516
+05_autoshot_b3,AutoShot + Frozen B3,1,98,0,6,0.9702970297029703
+05_autoshot_b3,AutoShot + Frozen B3,2,57,3,3,0.95
+05_autoshot_b3,AutoShot + Frozen B3,3,99,5,5,0.9519230769230769
+05_autoshot_b3,AutoShot + Frozen B3,4,121,4,25,0.8929889298892989
+05_autoshot_b3,AutoShot + Frozen B3,5,40,4,40,0.6451612903225806
+05_autoshot_b3,AutoShot + Frozen B3,6,51,9,3,0.8947368421052632
+05_autoshot_b3,AutoShot + Frozen B3,7,106,18,3,0.9098712446351931
+05_autoshot_b3,AutoShot + Frozen B3,8,187,7,9,0.958974358974359
+05_autoshot_b3,AutoShot + Frozen B3,9,61,33,0,0.7870967741935484
+05_autoshot_b3,AutoShot + Frozen B3,10,63,28,0,0.8181818181818182
+06_autoshot_b3_x6,AutoShot + Frozen B3 + Frozen X6,1,98,0,6,0.9702970297029703
+06_autoshot_b3_x6,AutoShot + Frozen B3 + Frozen X6,2,57,3,3,0.95
+06_autoshot_b3_x6,AutoShot + Frozen B3 + Frozen X6,3,99,5,5,0.9519230769230769
+06_autoshot_b3_x6,AutoShot + Frozen B3 + Frozen X6,4,121,4,25,0.8929889298892989
+06_autoshot_b3_x6,AutoShot + Frozen B3 + Frozen X6,5,40,4,40,0.6451612903225806
+06_autoshot_b3_x6,AutoShot + Frozen B3 + Frozen X6,6,51,9,3,0.8947368421052632
+06_autoshot_b3_x6,AutoShot + Frozen B3 + Frozen X6,7,106,18,3,0.9098712446351931
+06_autoshot_b3_x6,AutoShot + Frozen B3 + Frozen X6,8,187,7,9,0.958974358974359
+06_autoshot_b3_x6,AutoShot + Frozen B3 + Frozen X6,9,61,33,0,0.7870967741935484
+06_autoshot_b3_x6,AutoShot + Frozen B3 + Frozen X6,10,63,28,0,0.8181818181818182
+07_omni15_raw,OmniShotCut v1.5 Raw,1,102,17,2,0.9147982062780269
+07_omni15_raw,OmniShotCut v1.5 Raw,2,60,13,0,0.9022556390977443
+07_omni15_raw,OmniShotCut v1.5 Raw,3,103,18,1,0.9155555555555556
+07_omni15_raw,OmniShotCut v1.5 Raw,4,129,7,17,0.9148936170212766
+07_omni15_raw,OmniShotCut v1.5 Raw,5,65,5,15,0.8666666666666667
+07_omni15_raw,OmniShotCut v1.5 Raw,6,53,11,1,0.8983050847457628
+07_omni15_raw,OmniShotCut v1.5 Raw,7,107,27,2,0.8806584362139918
+07_omni15_raw,OmniShotCut v1.5 Raw,8,190,7,6,0.9669211195928753
+07_omni15_raw,OmniShotCut v1.5 Raw,9,61,95,0,0.5622119815668203
+07_omni15_raw,OmniShotCut v1.5 Raw,10,63,80,0,0.6116504854368932
+08_omni15_cpp,OmniShotCut v1.5 + C++ SBDV2,1,100,0,4,0.9803921568627451
+08_omni15_cpp,OmniShotCut v1.5 + C++ SBDV2,2,58,3,2,0.9586776859504132
+08_omni15_cpp,OmniShotCut v1.5 + C++ SBDV2,3,102,0,2,0.9902912621359223
+08_omni15_cpp,OmniShotCut v1.5 + C++ SBDV2,4,123,2,23,0.9077490774907749
+08_omni15_cpp,OmniShotCut v1.5 + C++ SBDV2,5,59,3,21,0.8309859154929577
+08_omni15_cpp,OmniShotCut v1.5 + C++ SBDV2,6,52,7,2,0.9203539823008849
+08_omni15_cpp,OmniShotCut v1.5 + C++ SBDV2,7,107,19,2,0.9106382978723404
+08_omni15_cpp,OmniShotCut v1.5 + C++ SBDV2,8,186,2,10,0.96875
+08_omni15_cpp,OmniShotCut v1.5 + C++ SBDV2,9,61,89,0,0.5781990521327014
+08_omni15_cpp,OmniShotCut v1.5 + C++ SBDV2,10,63,76,0,0.6237623762376238
+09_omni15_python,OmniShotCut v1.5 + Legacy Python,1,100,0,4,0.9803921568627451
+09_omni15_python,OmniShotCut v1.5 + Legacy Python,2,59,2,1,0.9752066115702479
+09_omni15_python,OmniShotCut v1.5 + Legacy Python,3,102,0,2,0.9902912621359223
+09_omni15_python,OmniShotCut v1.5 + Legacy Python,4,124,2,22,0.9117647058823529
+09_omni15_python,OmniShotCut v1.5 + Legacy Python,5,60,3,20,0.8391608391608392
+09_omni15_python,OmniShotCut v1.5 + Legacy Python,6,53,6,1,0.9380530973451328
+09_omni15_python,OmniShotCut v1.5 + Legacy Python,7,106,18,3,0.9098712446351931
+09_omni15_python,OmniShotCut v1.5 + Legacy Python,8,189,6,7,0.9667519181585678
+09_omni15_python,OmniShotCut v1.5 + Legacy Python,9,61,87,0,0.583732057416268
+09_omni15_python,OmniShotCut v1.5 + Legacy Python,10,63,74,0,0.63
+10_tinycut_raw,Clean TinyCut S Raw,1,101,4,3,0.9665071770334929
+10_tinycut_raw,Clean TinyCut S Raw,2,57,5,3,0.9344262295081968
+10_tinycut_raw,Clean TinyCut S Raw,3,101,10,3,0.9395348837209302
+10_tinycut_raw,Clean TinyCut S Raw,4,125,7,21,0.8992805755395683
+10_tinycut_raw,Clean TinyCut S Raw,5,44,10,36,0.6567164179104478
+10_tinycut_raw,Clean TinyCut S Raw,6,53,30,1,0.7737226277372263
+10_tinycut_raw,Clean TinyCut S Raw,7,106,27,3,0.8760330578512396
+10_tinycut_raw,Clean TinyCut S Raw,8,186,8,10,0.9538461538461539
+10_tinycut_raw,Clean TinyCut S Raw,9,61,65,0,0.6524064171122995
+10_tinycut_raw,Clean TinyCut S Raw,10,63,47,0,0.7283236994219653
+10b_tinycut_close3,Clean TinyCut S (close=3 decoder),1,101,4,3,0.9665071770334929
+10b_tinycut_close3,Clean TinyCut S (close=3 decoder),2,57,5,3,0.9344262295081968
+10b_tinycut_close3,Clean TinyCut S (close=3 decoder),3,101,8,3,0.9483568075117371
+10b_tinycut_close3,Clean TinyCut S (close=3 decoder),4,125,6,21,0.9025270758122743
+10b_tinycut_close3,Clean TinyCut S (close=3 decoder),5,44,8,36,0.6666666666666666
+10b_tinycut_close3,Clean TinyCut S (close=3 decoder),6,53,29,1,0.7794117647058824
+10b_tinycut_close3,Clean TinyCut S (close=3 decoder),7,106,27,3,0.8760330578512396
+10b_tinycut_close3,Clean TinyCut S (close=3 decoder),8,186,7,10,0.9562982005141388
+10b_tinycut_close3,Clean TinyCut S (close=3 decoder),9,61,55,0,0.6892655367231638
+10b_tinycut_close3,Clean TinyCut S (close=3 decoder),10,63,40,0,0.7590361445783133
+11_tinycut_cpp,Clean TinyCut S + C++ SBDV2,1,100,2,4,0.970873786407767
+11_tinycut_cpp,Clean TinyCut S + C++ SBDV2,2,56,1,4,0.9572649572649573
+11_tinycut_cpp,Clean TinyCut S + C++ SBDV2,3,101,2,3,0.9758454106280193
+11_tinycut_cpp,Clean TinyCut S + C++ SBDV2,4,123,6,23,0.8945454545454545
+11_tinycut_cpp,Clean TinyCut S + C++ SBDV2,5,42,7,38,0.6511627906976745
+11_tinycut_cpp,Clean TinyCut S + C++ SBDV2,6,52,24,2,0.8
+11_tinycut_cpp,Clean TinyCut S + C++ SBDV2,7,106,23,3,0.8907563025210085
+11_tinycut_cpp,Clean TinyCut S + C++ SBDV2,8,182,6,14,0.9479166666666666
+11_tinycut_cpp,Clean TinyCut S + C++ SBDV2,9,61,64,0,0.6559139784946236
+11_tinycut_cpp,Clean TinyCut S + C++ SBDV2,10,63,47,0,0.7283236994219653

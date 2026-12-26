@@ -1,0 +1,3 @@
+dataset,config,reference,videos,delta_F1,ci_low,ci_high,p_sign_flip,videos_better,videos_equal,videos_worse
+RAI,07_omni15_raw,01_autoshot_raw,10,-0.06485915206698911,-0.1245353007181038,-0.016064655183126077,0.015625,1,1,8
+BBC,07_omni15_raw,01_autoshot_raw,11,0.016736954451612607,0.002398914910582853,0.04277807494338103,0.0283203125,8,0,3

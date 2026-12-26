@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering
+\caption{BBC, all 11 episodes: localisation.}
+\label{tab:bbc_all11_localisation}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Method & Matched & IoU & IoU $\ge$ 0.5 & Start med. & Start mean & End med. & End mean & Point share \\
+\midrule
+AutoShot Raw & 77 & 0.008 & 0.000 & 0.0 & 15.68 & 1.0 & 17.65 & 0.818 \\
+AutoShot Hysteresis & 76 & 0.035 & 0.000 & 0.0 & 15.36 & 1.0 & 16.72 & 0.684 \\
+AutoShot $+$ C$+$$+$ SBDV2 & 73 & 0.008 & 0.000 & 0.0 & 14.21 & 1.0 & 18.27 & 0.836 \\
+AutoShot $+$ Legacy Python & 85 & 0.027 & 0.012 & 2.0 & 18.66 & 2.0 & 17.48 & 0.765 \\
+B3 (native spans) & 73 & 0.019 & 0.014 & 0.0 & 16.51 & 1.0 & 18.41 & 0.808 \\
+B3 $+$ X6 (learned spans) & 73 & 0.060 & 0.041 & 0.0 & 16.22 & 1.0 & 17.75 & 0.685 \\
+OmniShotCut v1.5 Raw & 106 & 0.185 & 0.160 & 1.0 & 19.92 & 13.0 & 40.25 & 0.519 \\
+OmniShotCut v1.5 $+$ C$+$$+$ SBDV2 & 93 & 0.202 & 0.172 & 0.0 & 23.06 & 2.0 & 37.22 & 0.505 \\
+OmniShotCut v1.5 $+$ Legacy Python & 93 & 0.218 & 0.194 & 0.0 & 21.60 & 3.0 & 37.82 & 0.473 \\
+Clean TinyCut S Raw & 69 & 0.071 & 0.072 & 0.0 & 14.58 & 1.0 & 17.65 & 0.797 \\
+Clean TinyCut S (close=3 decoder) & 69 & 0.084 & 0.087 & 0.0 & 14.58 & 1.0 & 17.32 & 0.768 \\
+Clean TinyCut S $+$ C$+$$+$ SBDV2 & 69 & 0.071 & 0.072 & 0.0 & 14.58 & 1.0 & 17.65 & 0.797 \\
+\bottomrule
+\end{tabular}
+\end{table}

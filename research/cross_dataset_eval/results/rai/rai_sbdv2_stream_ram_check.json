@@ -1,0 +1,20 @@
+{
+ "video": "6",
+ "frames": 15000,
+ "ram": {
+  "exit_code": 0,
+  "seconds": 0.018411,
+  "peak_rss_mb": 24.011719,
+  "peak_private_mb": 0.46875,
+  "same_shots": true,
+  "stderr": ""
+ },
+ "stream": {
+  "exit_code": 0,
+  "seconds": 0.02702,
+  "peak_rss_mb": 59.859375,
+  "peak_private_mb": 0.804688,
+  "same_shots": true,
+  "stderr": ""
+ }
+}

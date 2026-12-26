@@ -1,0 +1,133 @@
+config,method,video,TP,FP,FN,F1
+01_autoshot_raw,AutoShot Raw,bbc_01,427,11,17,0.9682539682539683
+01_autoshot_raw,AutoShot Raw,bbc_02,363,7,19,0.9654255319148937
+01_autoshot_raw,AutoShot Raw,bbc_03,396,6,24,0.9635036496350365
+01_autoshot_raw,AutoShot Raw,bbc_04,460,9,11,0.9787234042553191
+01_autoshot_raw,AutoShot Raw,bbc_05,449,13,10,0.9750271444082519
+01_autoshot_raw,AutoShot Raw,bbc_06,510,11,15,0.9751434034416826
+01_autoshot_raw,AutoShot Raw,bbc_07,503,6,27,0.9682386910490857
+01_autoshot_raw,AutoShot Raw,bbc_08,275,3,134,0.8005822416302766
+01_autoshot_raw,AutoShot Raw,bbc_09,347,7,18,0.9652294853963839
+01_autoshot_raw,AutoShot Raw,bbc_10,329,10,44,0.9241573033707865
+01_autoshot_raw,AutoShot Raw,bbc_11,446,16,20,0.9612068965517241
+02_autoshot_hysteresis,AutoShot Hysteresis,bbc_01,427,11,17,0.9682539682539683
+02_autoshot_hysteresis,AutoShot Hysteresis,bbc_02,362,7,20,0.9640479360852197
+02_autoshot_hysteresis,AutoShot Hysteresis,bbc_03,396,6,24,0.9635036496350365
+02_autoshot_hysteresis,AutoShot Hysteresis,bbc_04,460,9,11,0.9787234042553191
+02_autoshot_hysteresis,AutoShot Hysteresis,bbc_05,449,13,10,0.9750271444082519
+02_autoshot_hysteresis,AutoShot Hysteresis,bbc_06,510,9,15,0.9770114942528736
+02_autoshot_hysteresis,AutoShot Hysteresis,bbc_07,501,6,29,0.9662487945998072
+02_autoshot_hysteresis,AutoShot Hysteresis,bbc_08,274,3,135,0.7988338192419825
+02_autoshot_hysteresis,AutoShot Hysteresis,bbc_09,347,7,18,0.9652294853963839
+02_autoshot_hysteresis,AutoShot Hysteresis,bbc_10,329,10,44,0.9241573033707865
+02_autoshot_hysteresis,AutoShot Hysteresis,bbc_11,446,16,20,0.9612068965517241
+03_autoshot_cpp,AutoShot + C++ SBDV2,bbc_01,418,8,26,0.960919540229885
+03_autoshot_cpp,AutoShot + C++ SBDV2,bbc_02,346,6,36,0.9427792915531336
+03_autoshot_cpp,AutoShot + C++ SBDV2,bbc_03,394,5,26,0.9621489621489622
+03_autoshot_cpp,AutoShot + C++ SBDV2,bbc_04,444,8,27,0.962080173347779
+03_autoshot_cpp,AutoShot + C++ SBDV2,bbc_05,429,5,30,0.9608062709966405
+03_autoshot_cpp,AutoShot + C++ SBDV2,bbc_06,472,5,53,0.9421157684630739
+03_autoshot_cpp,AutoShot + C++ SBDV2,bbc_07,488,5,42,0.9540566959921799
+03_autoshot_cpp,AutoShot + C++ SBDV2,bbc_08,263,3,146,0.7792592592592592
+03_autoshot_cpp,AutoShot + C++ SBDV2,bbc_09,345,7,20,0.9623430962343096
+03_autoshot_cpp,AutoShot + C++ SBDV2,bbc_10,313,7,60,0.9033189033189033
+03_autoshot_cpp,AutoShot + C++ SBDV2,bbc_11,435,12,31,0.9529025191675794
+04_autoshot_python,AutoShot + Legacy Python,bbc_01,425,8,19,0.9692132269099202
+04_autoshot_python,AutoShot + Legacy Python,bbc_02,364,6,18,0.9680851063829787
+04_autoshot_python,AutoShot + Legacy Python,bbc_03,397,6,23,0.9647630619684082
+04_autoshot_python,AutoShot + Legacy Python,bbc_04,459,11,12,0.975557917109458
+04_autoshot_python,AutoShot + Legacy Python,bbc_05,439,7,20,0.9701657458563536
+04_autoshot_python,AutoShot + Legacy Python,bbc_06,492,9,33,0.9590643274853801
+04_autoshot_python,AutoShot + Legacy Python,bbc_07,483,5,47,0.9489194499017681
+04_autoshot_python,AutoShot + Legacy Python,bbc_08,280,6,129,0.8057553956834532
+04_autoshot_python,AutoShot + Legacy Python,bbc_09,348,7,17,0.9666666666666667
+04_autoshot_python,AutoShot + Legacy Python,bbc_10,331,12,42,0.9245810055865922
+04_autoshot_python,AutoShot + Legacy Python,bbc_11,450,18,16,0.9635974304068522
+05_autoshot_b3,AutoShot + Frozen B3,bbc_01,424,6,20,0.9702517162471396
+05_autoshot_b3,AutoShot + Frozen B3,bbc_02,358,9,24,0.9559412550066756
+05_autoshot_b3,AutoShot + Frozen B3,bbc_03,397,4,23,0.9671132764920828
+05_autoshot_b3,AutoShot + Frozen B3,bbc_04,459,9,12,0.9776357827476039
+05_autoshot_b3,AutoShot + Frozen B3,bbc_05,444,8,15,0.9747530186608123
+05_autoshot_b3,AutoShot + Frozen B3,bbc_06,495,6,30,0.9649122807017544
+05_autoshot_b3,AutoShot + Frozen B3,bbc_07,502,9,28,0.9644572526416907
+05_autoshot_b3,AutoShot + Frozen B3,bbc_08,292,4,117,0.8283687943262411
+05_autoshot_b3,AutoShot + Frozen B3,bbc_09,353,8,12,0.9724517906336089
+05_autoshot_b3,AutoShot + Frozen B3,bbc_10,327,9,46,0.922425952045134
+05_autoshot_b3,AutoShot + Frozen B3,bbc_11,439,15,27,0.9543478260869566
+06_autoshot_b3_x6,AutoShot + Frozen B3 + Frozen X6,bbc_01,424,6,20,0.9702517162471396
+06_autoshot_b3_x6,AutoShot + Frozen B3 + Frozen X6,bbc_02,358,8,24,0.9572192513368984
+06_autoshot_b3_x6,AutoShot + Frozen B3 + Frozen X6,bbc_03,397,4,23,0.9671132764920828
+06_autoshot_b3_x6,AutoShot + Frozen B3 + Frozen X6,bbc_04,459,9,12,0.9776357827476039
+06_autoshot_b3_x6,AutoShot + Frozen B3 + Frozen X6,bbc_05,444,8,15,0.9747530186608123
+06_autoshot_b3_x6,AutoShot + Frozen B3 + Frozen X6,bbc_06,495,6,30,0.9649122807017544
+06_autoshot_b3_x6,AutoShot + Frozen B3 + Frozen X6,bbc_07,502,9,28,0.9644572526416907
+06_autoshot_b3_x6,AutoShot + Frozen B3 + Frozen X6,bbc_08,292,4,117,0.8283687943262411
+06_autoshot_b3_x6,AutoShot + Frozen B3 + Frozen X6,bbc_09,353,8,12,0.9724517906336089
+06_autoshot_b3_x6,AutoShot + Frozen B3 + Frozen X6,bbc_10,327,9,46,0.922425952045134
+06_autoshot_b3_x6,AutoShot + Frozen B3 + Frozen X6,bbc_11,439,15,27,0.9543478260869566
+07_omni15_raw,OmniShotCut v1.5 Raw,bbc_01,432,16,12,0.968609865470852
+07_omni15_raw,OmniShotCut v1.5 Raw,bbc_02,380,12,2,0.9819121447028424
+07_omni15_raw,OmniShotCut v1.5 Raw,bbc_03,415,9,5,0.9834123222748815
+07_omni15_raw,OmniShotCut v1.5 Raw,bbc_04,463,18,8,0.9726890756302521
+07_omni15_raw,OmniShotCut v1.5 Raw,bbc_05,456,24,3,0.9712460063897763
+07_omni15_raw,OmniShotCut v1.5 Raw,bbc_06,514,17,11,0.9734848484848485
+07_omni15_raw,OmniShotCut v1.5 Raw,bbc_07,521,14,9,0.9784037558685446
+07_omni15_raw,OmniShotCut v1.5 Raw,bbc_08,401,28,8,0.9570405727923628
+07_omni15_raw,OmniShotCut v1.5 Raw,bbc_09,362,11,3,0.981029810298103
+07_omni15_raw,OmniShotCut v1.5 Raw,bbc_10,355,33,18,0.9329829172141918
+07_omni15_raw,OmniShotCut v1.5 Raw,bbc_11,451,14,15,0.9688506981740065
+08_omni15_cpp,OmniShotCut v1.5 + C++ SBDV2,bbc_01,421,6,23,0.9667049368541906
+08_omni15_cpp,OmniShotCut v1.5 + C++ SBDV2,bbc_02,354,6,28,0.954177897574124
+08_omni15_cpp,OmniShotCut v1.5 + C++ SBDV2,bbc_03,409,3,11,0.9831730769230769
+08_omni15_cpp,OmniShotCut v1.5 + C++ SBDV2,bbc_04,443,5,28,0.9640914036996736
+08_omni15_cpp,OmniShotCut v1.5 + C++ SBDV2,bbc_05,426,9,33,0.9530201342281879
+08_omni15_cpp,OmniShotCut v1.5 + C++ SBDV2,bbc_06,471,11,54,0.9354518371400199
+08_omni15_cpp,OmniShotCut v1.5 + C++ SBDV2,bbc_07,494,5,36,0.9601554907677357
+08_omni15_cpp,OmniShotCut v1.5 + C++ SBDV2,bbc_08,350,8,59,0.9126466753585397
+08_omni15_cpp,OmniShotCut v1.5 + C++ SBDV2,bbc_09,359,4,6,0.9862637362637363
+08_omni15_cpp,OmniShotCut v1.5 + C++ SBDV2,bbc_10,329,5,44,0.9306930693069307
+08_omni15_cpp,OmniShotCut v1.5 + C++ SBDV2,bbc_11,439,6,27,0.9637760702524698
+09_omni15_python,OmniShotCut v1.5 + Legacy Python,bbc_01,431,8,13,0.9762174405436014
+09_omni15_python,OmniShotCut v1.5 + Legacy Python,bbc_02,369,4,13,0.9774834437086093
+09_omni15_python,OmniShotCut v1.5 + Legacy Python,bbc_03,407,6,13,0.9771908763505402
+09_omni15_python,OmniShotCut v1.5 + Legacy Python,bbc_04,454,7,17,0.9742489270386266
+09_omni15_python,OmniShotCut v1.5 + Legacy Python,bbc_05,439,12,20,0.9648351648351648
+09_omni15_python,OmniShotCut v1.5 + Legacy Python,bbc_06,492,10,33,0.9581304771178188
+09_omni15_python,OmniShotCut v1.5 + Legacy Python,bbc_07,510,5,20,0.9760765550239234
+09_omni15_python,OmniShotCut v1.5 + Legacy Python,bbc_08,343,7,66,0.9038208168642952
+09_omni15_python,OmniShotCut v1.5 + Legacy Python,bbc_09,360,4,5,0.9876543209876543
+09_omni15_python,OmniShotCut v1.5 + Legacy Python,bbc_10,340,13,33,0.9366391184573003
+09_omni15_python,OmniShotCut v1.5 + Legacy Python,bbc_11,450,11,16,0.970873786407767
+10_tinycut_raw,Clean TinyCut S Raw,bbc_01,429,25,15,0.955456570155902
+10_tinycut_raw,Clean TinyCut S Raw,bbc_02,361,14,21,0.9537648612945839
+10_tinycut_raw,Clean TinyCut S Raw,bbc_03,413,17,7,0.971764705882353
+10_tinycut_raw,Clean TinyCut S Raw,bbc_04,461,23,10,0.9654450261780104
+10_tinycut_raw,Clean TinyCut S Raw,bbc_05,450,19,9,0.9698275862068966
+10_tinycut_raw,Clean TinyCut S Raw,bbc_06,504,23,21,0.9581749049429658
+10_tinycut_raw,Clean TinyCut S Raw,bbc_07,497,23,33,0.9466666666666667
+10_tinycut_raw,Clean TinyCut S Raw,bbc_08,377,19,32,0.9366459627329192
+10_tinycut_raw,Clean TinyCut S Raw,bbc_09,359,12,6,0.9755434782608695
+10_tinycut_raw,Clean TinyCut S Raw,bbc_10,334,21,39,0.9175824175824175
+10_tinycut_raw,Clean TinyCut S Raw,bbc_11,446,31,20,0.9459172852598091
+10b_tinycut_close3,Clean TinyCut S (close=3 decoder),bbc_01,429,19,15,0.9618834080717489
+10b_tinycut_close3,Clean TinyCut S (close=3 decoder),bbc_02,361,13,21,0.955026455026455
+10b_tinycut_close3,Clean TinyCut S (close=3 decoder),bbc_03,413,14,7,0.9752066115702479
+10b_tinycut_close3,Clean TinyCut S (close=3 decoder),bbc_04,461,20,10,0.9684873949579832
+10b_tinycut_close3,Clean TinyCut S (close=3 decoder),bbc_05,450,17,9,0.9719222462203023
+10b_tinycut_close3,Clean TinyCut S (close=3 decoder),bbc_06,504,21,21,0.96
+10b_tinycut_close3,Clean TinyCut S (close=3 decoder),bbc_07,497,17,33,0.9521072796934866
+10b_tinycut_close3,Clean TinyCut S (close=3 decoder),bbc_08,376,12,33,0.9435382685069009
+10b_tinycut_close3,Clean TinyCut S (close=3 decoder),bbc_09,359,11,6,0.9768707482993197
+10b_tinycut_close3,Clean TinyCut S (close=3 decoder),bbc_10,334,20,39,0.9188445667125172
+10b_tinycut_close3,Clean TinyCut S (close=3 decoder),bbc_11,446,29,20,0.9479277364505845
+11_tinycut_cpp,Clean TinyCut S + C++ SBDV2,bbc_01,422,14,22,0.9590909090909091
+11_tinycut_cpp,Clean TinyCut S + C++ SBDV2,bbc_02,345,10,37,0.9362279511533242
+11_tinycut_cpp,Clean TinyCut S + C++ SBDV2,bbc_03,410,12,10,0.9738717339667459
+11_tinycut_cpp,Clean TinyCut S + C++ SBDV2,bbc_04,442,9,29,0.9587852494577006
+11_tinycut_cpp,Clean TinyCut S + C++ SBDV2,bbc_05,427,15,32,0.9478357380688124
+11_tinycut_cpp,Clean TinyCut S + C++ SBDV2,bbc_06,470,15,55,0.9306930693069307
+11_tinycut_cpp,Clean TinyCut S + C++ SBDV2,bbc_07,483,13,47,0.9415204678362573
+11_tinycut_cpp,Clean TinyCut S + C++ SBDV2,bbc_08,340,9,69,0.8970976253298153
+11_tinycut_cpp,Clean TinyCut S + C++ SBDV2,bbc_09,356,9,9,0.9753424657534246
+11_tinycut_cpp,Clean TinyCut S + C++ SBDV2,bbc_10,314,12,59,0.8984263233190272
+11_tinycut_cpp,Clean TinyCut S + C++ SBDV2,bbc_11,436,24,30,0.9416846652267818

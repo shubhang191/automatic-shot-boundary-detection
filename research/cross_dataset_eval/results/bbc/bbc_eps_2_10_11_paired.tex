@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\caption{BBC, episodes 2, 10 and 11: paired.}
+\label{tab:bbc_eps_2_10_11_paired}
+\begin{tabular}{llrrrrr}
+\toprule
+Method & Reference & Delta F1 & CI low & CI high & p & p (Holm) \\
+\midrule
+AutoShot Hysteresis & AutoShot Raw & -0.0004 & -0.0014 & +0.0000 & 1.0000 & 1.0000 \\
+AutoShot $+$ C$+$$+$ SBDV2 & AutoShot Raw & -0.0165 & -0.0226 & -0.0083 & 0.2500 & 1.0000 \\
+AutoShot $+$ Legacy Python & AutoShot Raw & +0.0019 & +0.0004 & +0.0027 & 0.2500 & 1.0000 \\
+AutoShot $+$ Frozen B3 & AutoShot Raw & -0.0062 & -0.0095 & -0.0017 & 0.2500 & 1.0000 \\
+AutoShot $+$ Frozen B3 $+$ Frozen X6 & AutoShot Raw & -0.0058 & -0.0082 & -0.0017 & 0.2500 & 1.0000 \\
+OmniShotCut v1.5 $+$ C$+$$+$ SBDV2 & OmniShotCut v1.5 Raw & -0.0110 & -0.0277 & -0.0023 & 0.2500 & 1.0000 \\
+OmniShotCut v1.5 $+$ Legacy Python & OmniShotCut v1.5 Raw & +0.0007 & -0.0044 & +0.0037 & 1.0000 & 1.0000 \\
+Clean TinyCut S (close=3 decoder) & Clean TinyCut S Raw & +0.0016 & +0.0013 & +0.0020 & 0.2500 & 1.0000 \\
+Clean TinyCut S $+$ C$+$$+$ SBDV2 & Clean TinyCut S Raw & -0.0127 & -0.0192 & -0.0042 & 0.2500 & 1.0000 \\
+AutoShot $+$ Frozen B3 $+$ Frozen X6 & AutoShot $+$ Frozen B3 & +0.0004 & +0.0000 & +0.0013 & 1.0000 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}

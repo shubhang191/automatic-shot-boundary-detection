@@ -1,0 +1,28 @@
+\begin{table}[t]
+\centering
+\caption{BBC, episodes 2, 10 and 11: runtime.}
+\label{tab:bbc_eps_2_10_11_runtime}
+\begin{tabular}{lrrrr}
+\toprule
+Stage & ms / 1k frames & Peak RAM (MB) & Added RAM (MB) & GPU (MB) \\
+\midrule
+Decode to 48x27 & 1080.8 & 1912 & 0 & 8 \\
+AutoShot network & 1452.1 & 2049 & 274 & 12633 \\
+OmniShotCut v1.5 decode & 1220.6 & 1858 & 0 & 216 \\
+OmniShotCut v1.5 network & 844.0 & 4387 & 2622 & 474 \\
+TinyCut features and network & 666.2 & 2436 & 655 & 8 \\
+Decoder: AutoShot Raw & 0.4 & 1564 & 0 & 8 \\
+Decoder: AutoShot Hysteresis & 0.6 & 1564 & 0 & 8 \\
+Verifier: AutoShot $+$ C$+$$+$ SBDV2 & 1.1 & 1746 & 182 & 8 \\
+Verifier: AutoShot $+$ Legacy Python & 77.4 & 1954 & 209 & 8 \\
+Verifier (features $+$ B3): AutoShot $+$ Frozen B3 & 68.9 & 1836 & 0 & 8 \\
+Span step only (13 features $+$ X6): AutoShot $+$ Frozen B3 $+$ Frozen X6 & 641.6 & 2229 & 394 & 8 \\
+Decoder: OmniShotCut v1.5 Raw & 0.0 & 1832 & 0 & 8 \\
+Verifier: OmniShotCut v1.5 $+$ C$+$$+$ SBDV2 & 1.0 & 1832 & 0 & 8 \\
+Verifier: OmniShotCut v1.5 $+$ Legacy Python & 121.8 & 1954 & 158 & 8 \\
+Decoder: Clean TinyCut S Raw & 0.0 & 1836 & 0 & 8 \\
+Decoder: Clean TinyCut S (close=3 decoder) & 0.0 & 1836 & 0 & 8 \\
+Verifier: Clean TinyCut S $+$ C$+$$+$ SBDV2 & 1.1 & 1836 & 0 & 8 \\
+\bottomrule
+\end{tabular}
+\end{table}

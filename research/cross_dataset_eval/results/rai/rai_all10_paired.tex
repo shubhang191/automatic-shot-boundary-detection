@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\caption{RAI, 10 videos: paired.}
+\label{tab:rai_all10_paired}
+\begin{tabular}{llrrrrr}
+\toprule
+Method & Reference & Delta F1 & CI low & CI high & p & p (Holm) \\
+\midrule
+AutoShot Hysteresis & AutoShot Raw & +0.0014 & +0.0000 & +0.0031 & 0.2500 & 1.0000 \\
+AutoShot $+$ C$+$$+$ SBDV2 & AutoShot Raw & -0.0134 & -0.0509 & +0.0140 & 0.5078 & 1.0000 \\
+AutoShot $+$ Legacy Python & AutoShot Raw & -0.0244 & -0.0727 & +0.0104 & 0.4648 & 1.0000 \\
+AutoShot $+$ Frozen B3 & AutoShot Raw & -0.0209 & -0.0565 & +0.0024 & 0.2305 & 1.0000 \\
+AutoShot $+$ Frozen B3 $+$ Frozen X6 & AutoShot Raw & -0.0209 & -0.0565 & +0.0024 & 0.2305 & 1.0000 \\
+OmniShotCut v1.5 $+$ C$+$$+$ SBDV2 & OmniShotCut v1.5 Raw & +0.0201 & +0.0031 & +0.0405 & 0.0566 & 0.3965 \\
+OmniShotCut v1.5 $+$ Legacy Python & OmniShotCut v1.5 Raw & +0.0246 & +0.0080 & +0.0448 & 0.0234 & 0.1875 \\
+Clean TinyCut S (close=3 decoder) & Clean TinyCut S Raw & +0.0100 & +0.0027 & +0.0193 & 0.0156 & 0.1406 \\
+Clean TinyCut S $+$ C$+$$+$ SBDV2 & Clean TinyCut S Raw & +0.0069 & -0.0005 & +0.0171 & 0.1445 & 0.8672 \\
+AutoShot $+$ Frozen B3 $+$ Frozen X6 & AutoShot $+$ Frozen B3 & +0.0000 & +0.0000 & +0.0000 & 1.0000 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}

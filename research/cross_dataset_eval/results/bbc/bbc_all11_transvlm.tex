@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering
+\caption{BBC, all 11 episodes: transvlm.}
+\label{tab:bbc_all11_transvlm}
+\begin{tabular}{lrrrrrr}
+\toprule
+Method & Off. case F1 & Off. time F1 & Off. mABE (s) & TV case F1 & TV time F1 & TV mABE (s) \\
+\midrule
+AutoShot Raw & 0.9572 & 0.8567 & 0.0166 & 0.9494 & 0.7589 & 0.0620 \\
+AutoShot Hysteresis & 0.9569 & 0.8557 & 0.0168 & 0.9492 & 0.7596 & 0.0618 \\
+AutoShot $+$ C$+$$+$ SBDV2 & 0.9421 & 0.8416 & 0.0166 & 0.9344 & 0.7448 & 0.0621 \\
+AutoShot $+$ Legacy Python & 0.9541 & 0.8541 & 0.0198 & 0.9465 & 0.7573 & 0.0652 \\
+AutoShot $+$ Frozen B3 & 0.9570 & 0.8567 & 0.0170 & 0.9493 & 0.7589 & 0.0625 \\
+AutoShot $+$ Frozen B3 $+$ Frozen X6 & 0.9572 & 0.8572 & 0.0167 & 0.9494 & 0.7598 & 0.0623 \\
+OmniShotCut v1.5 Raw & 0.9797 & 0.8197 & 0.1005 & 0.9694 & 0.7446 & 0.1511 \\
+OmniShotCut v1.5 $+$ C$+$$+$ SBDV2 & 0.9606 & 0.8091 & 0.0921 & 0.9512 & 0.7328 & 0.1413 \\
+OmniShotCut v1.5 $+$ Legacy Python & 0.9698 & 0.8200 & 0.0880 & 0.9595 & 0.7421 & 0.1423 \\
+Clean TinyCut S Raw & 0.9631 & 0.8547 & 0.0215 & 0.9554 & 0.7605 & 0.0647 \\
+Clean TinyCut S (close=3 decoder) & 0.9637 & 0.8545 & 0.0212 & 0.9560 & 0.7605 & 0.0647 \\
+Clean TinyCut S $+$ C$+$$+$ SBDV2 & 0.9485 & 0.8422 & 0.0206 & 0.9414 & 0.7484 & 0.0640 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -132,9 +132,31 @@ These **11 combinations are actually supported** by this application; no inferen
 
 TinyCut is a clean single network with **18,433 parameters**, 31 selected frame-derived temporal features and frozen decoding. It is not the older five-member ensemble. Preview (40,990,775 parameters) is the older official model; v1.5 (52,772,087) is the newer official release. Neither is guaranteed to be more accurate for every video.
 
-## Historical SHOT200 results
+## Benchmark results and research status
 
-The archived study uses **200 videos and 2,516 annotated transition events** with the locked interval scorer. Results are descriptive historical evidence; the packaging smoke test is separate. Full TP/FP/FN, precision, recall and F1 for all eleven rows are in [RESEARCH_RESULTS.md](docs/RESEARCH_RESULTS.md) and [CSV](docs/historical_results.csv).
+The Windows app in this repository is the **frozen Phase 1 release**. The [`research/`](research/) folder holds later work that the app does not use: the out-of-fold audit, the Round 2 prototypes (B3 and X6) and the RAI and BBC benchmarks.
+
+| Configuration (F1) | SHOT200, out of fold (191 videos) | RAI, zero-shot (10 videos) | BBC, zero-shot (11 episodes) |
+|---|---:|---:|---:|
+| AutoShot Raw | 0.835 | 0.917 | 0.954 |
+| AutoShot + C++ | 0.840 | 0.904 | 0.939 |
+| AutoShot + Python | 0.840 | 0.893 | 0.950 |
+| AutoShot + B3 (research) | 0.849 | 0.896 | 0.953 |
+| Omni v1.5 Raw | 0.766 | 0.852 | 0.970 |
+| Omni v1.5 + C++ | 0.796 | 0.872 | 0.956 |
+| Omni v1.5 + Python | 0.838 | 0.877 | 0.965 |
+| Clean TinyCut S Raw | 0.830 | 0.860 | 0.955 |
+| Clean TinyCut S + C++ | 0.840 | 0.867 | 0.943 |
+
+SHOT200 values are the mean over 10 fold seeds of duplicate-aware grouped cross-validation (B3 is 0.847 with the stricter source grouping of Round 2). SHOT200 is the development set, so these are not held-out results. RAI and BBC use every weight and threshold frozen from SHOT200. No configuration has been tested on a newly collected held-out set.
+
+In short, no detector leads on every dataset, and verifiers fitted on SHOT200 do not reliably help on other footage. Details: [research results](docs/RESEARCH_RESULTS.md), [cross-dataset report](research/cross_dataset_eval/REPORT.md) and [limitations](docs/LIMITATIONS.md).
+
+### Historical In-Sample Replay Archive (Superseded — Do Not Use for Generalization Claims)
+
+> ⚠️ **Superseded.** The Python and C++ verifier rows score the shipped verifier models on the same SHOT200 videos they were fitted on. Refitting the same models out of fold (191 videos, 10 fold seeds) shows that about 91% of the AutoShot Python verifier's gain over raw AutoShot, and about 83% of the AutoShot C++ verifier's gain, came from that reuse. The often quoted F1 0.8890 (AutoShot + Python) and 0.8667 (AutoShot + C++) are therefore replay checks, not estimates of accuracy on new videos.
+
+SHOT200, 200 videos and 2,516 transitions. Counts are in [RESEARCH_RESULTS.md](docs/RESEARCH_RESULTS.md) and the [CSV](docs/historical_results.csv).
 
 | Configuration | Precision | Recall | F1 |
 |---|---:|---:|---:|
@@ -150,7 +172,7 @@ The archived study uses **200 videos and 2,516 annotated transition events** wit
 | Omni v1.5 C++ | .8977 | .7707 | .8293 |
 | Omni v1.5 Python (apparent) | .9084 | .8637 | .8855 |
 
-**Limitations:** SHOT200 was reused during research; fitted Python evaluations may be in-sample. Independent source-disjoint evaluation was not completed. The historical Preview JSON lacks a creation-time checkpoint hash, even though the currently deployed Preview checkpoint is officially identified. Archived frame-count discrepancies and duplicate content were investigated, not silently repaired. No state-of-the-art or universal accuracy claim is made. See [LIMITATIONS.md](docs/LIMITATIONS.md).
+The historical Preview JSON lacks a creation-time checkpoint hash, even though the deployed Preview checkpoint is officially identified. Archived frame-count discrepancies and duplicate content were investigated, not silently repaired. No state-of-the-art or universal accuracy claim is made.
 
 ## Tests and reproducibility
 

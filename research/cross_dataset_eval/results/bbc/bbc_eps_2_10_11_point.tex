@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering
+\caption{BBC, episodes 2, 10 and 11: point.}
+\label{tab:bbc_eps_2_10_11_point}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Method & TP & FP & FN & P & R & F1 & Hard R & Grad. R \\
+\midrule
+AutoShot Raw & 1138 & 33 & 83 & 0.9718 & 0.9320 & 0.9515 & 0.9575 & 0.5072 \\
+AutoShot Hysteresis & 1137 & 33 & 84 & 0.9718 & 0.9312 & 0.9511 & 0.9575 & 0.4928 \\
+AutoShot $+$ C$+$$+$ SBDV2 & 1094 & 25 & 127 & 0.9777 & 0.8960 & 0.9350 & 0.9219 & 0.4638 \\
+AutoShot $+$ Legacy Python & 1145 & 36 & 76 & 0.9695 & 0.9378 & 0.9534 & 0.9566 & 0.6232 \\
+AutoShot $+$ Frozen B3 & 1124 & 33 & 97 & 0.9715 & 0.9206 & 0.9453 & 0.9479 & 0.4638 \\
+AutoShot $+$ Frozen B3 $+$ Frozen X6 & 1124 & 32 & 97 & 0.9723 & 0.9206 & 0.9457 & 0.9479 & 0.4638 \\
+OmniShotCut v1.5 Raw & 1186 & 59 & 35 & 0.9526 & 0.9713 & 0.9619 & 0.9844 & 0.7536 \\
+OmniShotCut v1.5 $+$ C$+$$+$ SBDV2 & 1122 & 17 & 99 & 0.9851 & 0.9189 & 0.9508 & 0.9349 & 0.6522 \\
+OmniShotCut v1.5 $+$ Legacy Python & 1159 & 28 & 62 & 0.9764 & 0.9492 & 0.9626 & 0.9661 & 0.6667 \\
+Clean TinyCut S Raw & 1141 & 66 & 80 & 0.9453 & 0.9345 & 0.9399 & 0.9661 & 0.4058 \\
+Clean TinyCut S (close=3 decoder) & 1141 & 62 & 80 & 0.9485 & 0.9345 & 0.9414 & 0.9661 & 0.4058 \\
+Clean TinyCut S $+$ C$+$$+$ SBDV2 & 1095 & 46 & 126 & 0.9597 & 0.8968 & 0.9272 & 0.9262 & 0.4058 \\
+\bottomrule
+\end{tabular}
+\end{table}
