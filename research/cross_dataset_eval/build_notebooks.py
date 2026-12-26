@@ -207,13 +207,13 @@ Episodes are processed one at a time: download from Zenodo, md5 check, decode, d
 Two tables are reported separately: **all 11 episodes** and **episodes 2, 10 and 11**. The older TriCut+BBC model was trained on episodes 1 and 3 to 8 and validated on 9, so
 only 2, 10 and 11 are clean for it. The training videos of the shipped Clean TinyCut S are not documented in the repository."""),
 ("code", SETUP),
-("code", PATHS.format(DS="BBC", extra='BBC_GT = MYDRIVE / "OmniShotCut/BBC_dataset/ground_truth"\nBBC_VIDEOS = MYDRIVE / "OmniShotCut/BBC_dataset/videos"      # bbc_01.mp4 ... are reused if their md5 matches\n',
-                      rows='    ("BBC shot labels (11 .txt files)", BBC_GT, True), ("BBC videos already in Drive", BBC_VIDEOS / "bbc_01.mp4", False),\n')),
+("code", PATHS.format(DS="BBC", extra='BBC_VIDEOS = MYDRIVE / "OmniShotCut/BBC_dataset/videos"      # bbc_01.mp4 ... are reused if their md5 matches\n',
+                      rows='    ("BBC videos already in Drive", BBC_VIDEOS / "bbc_01.mp4", False),\n')),
 ("code", LOAD.format(ds="bbc")),
 ("code", '''
-# 4. OFFICIAL SHOT LABELS (md5-checked against the Zenodo record)
+# 4. OFFICIAL SHOT LABELS (downloaded from the Zenodo record, md5-checked)
 import xd_labels, xd_media
-gt, info = xd_labels.load_bbc(BBC_GT); display(B.set_labels(gt, info)); print(B.gates)
+gt, info = xd_labels.load_bbc(xd_media.bbc_labels("/content/xd_scratch")); display(B.set_labels(gt, info)); print(B.gates)
 '''),
 ("code", '''
 # 5. BASE DETECTORS, one episode at a time

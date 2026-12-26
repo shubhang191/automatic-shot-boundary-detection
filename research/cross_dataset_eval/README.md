@@ -44,6 +44,7 @@ Each notebook lists its Drive paths in cell 2 and stops if one is missing. Noteb
 ## Conventions
 
 - Scenes are zero-based with inclusive ends. A transition `(a, b)` has `a` = last old frame and `b` = first new frame.
+- BBC videos and shot labels are downloaded from Zenodo record 14865504 and md5-checked. No Drive copy of the labels is needed.
 - BBC labels are zero-based and inclusive. Three pairs of shots share one frame and are read as hard cuts.
 - RAI shot labels come from the Imagelab Shot Detector package (`<archive number>_gt.txt`, zero-based, inclusive). The page's "RAI dataset" zip only has scene
   annotations. 977 transitions: 723 hard, 254 gradual. Two rows with typing errors are corrected (videos 4 and 8) and eight empty shots in video 1 are
