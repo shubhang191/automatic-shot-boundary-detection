@@ -91,3 +91,15 @@ def test_drive_labels_if_present():
     d = os.environ.get("BBC_GT_DIR")
     if not d: pytest.skip("set BBC_GT_DIR to check the real files")
     gt, info = LB.load_bbc(d); assert sum(i["transitions"] for i in info.values()) == 4844 and sum(i["shared_frame_pairs"] for i in info.values()) == 3
+
+
+def test_bbc_labels_come_from_zenodo(tmp_path, monkeypatch):
+    import hashlib, xd_media as MD
+    urls = []
+    def fake(url, dest, want_md5=None):
+        urls.append(url); dest.parent.mkdir(parents=True, exist_ok=True); dest.write_bytes(dest.name.encode())
+    monkeypatch.setattr(MD, "download", fake)
+    monkeypatch.setattr(LB, "BBC_LABEL_MD5", {e: hashlib.md5(n.encode()).hexdigest() for e, n in enumerate(MD.BBC_LABEL_FILES, 1)})
+    d = MD.bbc_labels(tmp_path)
+    assert len(urls) == 11 and any("03_Ice%20Worlds.txt" in u for u in urls) and sorted(p.name for p in d.iterdir()) == sorted(MD.BBC_LABEL_FILES)
+    MD.bbc_labels(tmp_path); assert len(urls) == 11                      # correct files are not downloaded again
