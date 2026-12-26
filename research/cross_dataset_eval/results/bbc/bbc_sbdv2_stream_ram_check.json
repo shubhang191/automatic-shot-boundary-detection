@@ -1,0 +1,20 @@
+{
+ "video": "bbc_06",
+ "frames": 73985,
+ "ram": {
+  "exit_code": 0,
+  "seconds": 0.119992,
+  "peak_rss_mb": 203.945312,
+  "peak_private_mb": 1.101562,
+  "same_shots": true,
+  "stderr": ""
+ },
+ "stream": {
+  "exit_code": 0,
+  "seconds": 0.180434,
+  "peak_rss_mb": 278.75,
+  "peak_private_mb": 0.890625,
+  "same_shots": true,
+  "stderr": ""
+ }
+}

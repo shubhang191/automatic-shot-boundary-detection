@@ -1,0 +1,37 @@
+config,method,video,TP,FP,FN,F1
+01_autoshot_raw,AutoShot Raw,bbc_02,363,7,19,0.9654255319148937
+01_autoshot_raw,AutoShot Raw,bbc_10,329,10,44,0.9241573033707865
+01_autoshot_raw,AutoShot Raw,bbc_11,446,16,20,0.9612068965517241
+02_autoshot_hysteresis,AutoShot Hysteresis,bbc_02,362,7,20,0.9640479360852197
+02_autoshot_hysteresis,AutoShot Hysteresis,bbc_10,329,10,44,0.9241573033707865
+02_autoshot_hysteresis,AutoShot Hysteresis,bbc_11,446,16,20,0.9612068965517241
+03_autoshot_cpp,AutoShot + C++ SBDV2,bbc_02,346,6,36,0.9427792915531336
+03_autoshot_cpp,AutoShot + C++ SBDV2,bbc_10,313,7,60,0.9033189033189033
+03_autoshot_cpp,AutoShot + C++ SBDV2,bbc_11,435,12,31,0.9529025191675794
+04_autoshot_python,AutoShot + Legacy Python,bbc_02,364,6,18,0.9680851063829787
+04_autoshot_python,AutoShot + Legacy Python,bbc_10,331,12,42,0.9245810055865922
+04_autoshot_python,AutoShot + Legacy Python,bbc_11,450,18,16,0.9635974304068522
+05_autoshot_b3,AutoShot + Frozen B3,bbc_02,358,9,24,0.9559412550066756
+05_autoshot_b3,AutoShot + Frozen B3,bbc_10,327,9,46,0.922425952045134
+05_autoshot_b3,AutoShot + Frozen B3,bbc_11,439,15,27,0.9543478260869566
+06_autoshot_b3_x6,AutoShot + Frozen B3 + Frozen X6,bbc_02,358,8,24,0.9572192513368984
+06_autoshot_b3_x6,AutoShot + Frozen B3 + Frozen X6,bbc_10,327,9,46,0.922425952045134
+06_autoshot_b3_x6,AutoShot + Frozen B3 + Frozen X6,bbc_11,439,15,27,0.9543478260869566
+07_omni15_raw,OmniShotCut v1.5 Raw,bbc_02,380,12,2,0.9819121447028424
+07_omni15_raw,OmniShotCut v1.5 Raw,bbc_10,355,33,18,0.9329829172141918
+07_omni15_raw,OmniShotCut v1.5 Raw,bbc_11,451,14,15,0.9688506981740065
+08_omni15_cpp,OmniShotCut v1.5 + C++ SBDV2,bbc_02,354,6,28,0.954177897574124
+08_omni15_cpp,OmniShotCut v1.5 + C++ SBDV2,bbc_10,329,5,44,0.9306930693069307
+08_omni15_cpp,OmniShotCut v1.5 + C++ SBDV2,bbc_11,439,6,27,0.9637760702524698
+09_omni15_python,OmniShotCut v1.5 + Legacy Python,bbc_02,369,4,13,0.9774834437086093
+09_omni15_python,OmniShotCut v1.5 + Legacy Python,bbc_10,340,13,33,0.9366391184573003
+09_omni15_python,OmniShotCut v1.5 + Legacy Python,bbc_11,450,11,16,0.970873786407767
+10_tinycut_raw,Clean TinyCut S Raw,bbc_02,361,14,21,0.9537648612945839
+10_tinycut_raw,Clean TinyCut S Raw,bbc_10,334,21,39,0.9175824175824175
+10_tinycut_raw,Clean TinyCut S Raw,bbc_11,446,31,20,0.9459172852598091
+10b_tinycut_close3,Clean TinyCut S (close=3 decoder),bbc_02,361,13,21,0.955026455026455
+10b_tinycut_close3,Clean TinyCut S (close=3 decoder),bbc_10,334,20,39,0.9188445667125172
+10b_tinycut_close3,Clean TinyCut S (close=3 decoder),bbc_11,446,29,20,0.9479277364505845
+11_tinycut_cpp,Clean TinyCut S + C++ SBDV2,bbc_02,345,10,37,0.9362279511533242
+11_tinycut_cpp,Clean TinyCut S + C++ SBDV2,bbc_10,314,12,59,0.8984263233190272
+11_tinycut_cpp,Clean TinyCut S + C++ SBDV2,bbc_11,436,24,30,0.9416846652267818

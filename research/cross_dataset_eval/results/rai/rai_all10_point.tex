@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering
+\caption{RAI, 10 videos: point.}
+\label{tab:rai_all10_point}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Method & TP & FP & FN & P & R & F1 & Hard R & Grad. R \\
+\midrule
+AutoShot Raw & 927 & 118 & 50 & 0.8871 & 0.9488 & 0.9169 & 0.9862 & 0.8425 \\
+AutoShot Hysteresis & 927 & 115 & 50 & 0.8896 & 0.9488 & 0.9183 & 0.9862 & 0.8425 \\
+AutoShot $+$ C$+$$+$ SBDV2 & 876 & 86 & 101 & 0.9106 & 0.8966 & 0.9036 & 0.9793 & 0.6614 \\
+AutoShot $+$ Legacy Python & 868 & 100 & 109 & 0.8967 & 0.8884 & 0.8925 & 0.9876 & 0.6063 \\
+AutoShot $+$ Frozen B3 & 883 & 111 & 94 & 0.8883 & 0.9038 & 0.8960 & 0.9903 & 0.6575 \\
+AutoShot $+$ Frozen B3 $+$ Frozen X6 & 883 & 111 & 94 & 0.8883 & 0.9038 & 0.8960 & 0.9903 & 0.6575 \\
+OmniShotCut v1.5 Raw & 933 & 280 & 44 & 0.7692 & 0.9550 & 0.8521 & 0.9862 & 0.8661 \\
+OmniShotCut v1.5 $+$ C$+$$+$ SBDV2 & 911 & 201 & 66 & 0.8192 & 0.9324 & 0.8722 & 0.9765 & 0.8071 \\
+OmniShotCut v1.5 $+$ Legacy Python & 917 & 198 & 60 & 0.8224 & 0.9386 & 0.8767 & 0.9862 & 0.8031 \\
+Clean TinyCut S Raw & 897 & 213 & 80 & 0.8081 & 0.9181 & 0.8596 & 0.9848 & 0.7283 \\
+Clean TinyCut S (close=3 decoder) & 897 & 189 & 80 & 0.8260 & 0.9181 & 0.8696 & 0.9848 & 0.7283 \\
+Clean TinyCut S $+$ C$+$$+$ SBDV2 & 886 & 182 & 91 & 0.8296 & 0.9069 & 0.8665 & 0.9765 & 0.7087 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering
+\caption{RAI, 10 videos: localisation.}
+\label{tab:rai_all10_localisation}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Method & Matched & IoU & IoU $\ge$ 0.5 & Start med. & Start mean & End med. & End mean & Point share \\
+\midrule
+AutoShot Raw & 214 & 0.019 & 0.000 & 9.0 & 9.46 & 10.0 & 11.63 & 0.659 \\
+AutoShot Hysteresis & 214 & 0.076 & 0.005 & 9.0 & 8.93 & 9.0 & 10.98 & 0.290 \\
+AutoShot $+$ C$+$$+$ SBDV2 & 168 & 0.014 & 0.000 & 8.0 & 8.99 & 9.0 & 11.60 & 0.738 \\
+AutoShot $+$ Legacy Python & 154 & 0.018 & 0.000 & 7.0 & 8.51 & 10.0 & 12.41 & 0.695 \\
+B3 (native spans) & 167 & 0.013 & 0.000 & 8.0 & 8.78 & 9.0 & 11.47 & 0.760 \\
+B3 $+$ X6 (learned spans) & 167 & 0.178 & 0.048 & 6.0 & 7.75 & 7.0 & 9.78 & 0.299 \\
+OmniShotCut v1.5 Raw & 220 & 0.585 & 0.655 & 0.0 & 4.08 & 1.0 & 16.34 & 0.282 \\
+OmniShotCut v1.5 $+$ C$+$$+$ SBDV2 & 205 & 0.609 & 0.683 & 0.0 & 3.19 & 1.0 & 15.97 & 0.263 \\
+OmniShotCut v1.5 $+$ Legacy Python & 204 & 0.608 & 0.681 & 0.0 & 3.22 & 1.0 & 17.06 & 0.260 \\
+Clean TinyCut S Raw & 185 & 0.484 & 0.481 & 1.0 & 2.94 & 5.0 & 8.60 & 0.238 \\
+Clean TinyCut S (close=3 decoder) & 185 & 0.518 & 0.535 & 1.0 & 2.94 & 4.0 & 7.99 & 0.232 \\
+Clean TinyCut S $+$ C$+$$+$ SBDV2 & 180 & 0.496 & 0.494 & 0.0 & 2.89 & 5.0 & 8.31 & 0.228 \\
+\bottomrule
+\end{tabular}
+\end{table}
