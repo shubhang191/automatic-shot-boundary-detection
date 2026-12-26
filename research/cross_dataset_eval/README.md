@@ -3,7 +3,7 @@
 Zero-shot evaluation of every detector and verifier version of this project on two public benchmarks. Every weight, threshold, decoder and span
 model is frozen from SHOT200. Nothing is trained, chosen or tuned on RAI or BBC, and nothing outside this folder is changed.
 
-**Status: code and notebooks only. No RAI or BBC number exists yet; the notebooks have to be run in Colab.**
+**Status: both benchmarks have been run. See [REPORT.md](REPORT.md) for the findings and [results/](results/) for the result files.**
 
 ## Run order
 
